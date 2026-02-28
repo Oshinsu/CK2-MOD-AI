@@ -1,0 +1,880 @@
+# ============================================
+# CK2 IMPROVEMENTS - NOUVEAUX BATIMENTS
+# Extension des bâtiments vanilla + nouveaux types
+# ============================================
+
+# ============================================
+# CHATEAUX - NOUVEAUX BATIMENTS
+# ============================================
+castle = {
+    # Tours de guet avancées
+    ca_watchtower_1 = {
+        desc = ca_watchtower_1_desc
+        trigger = { TECH_CASTLE_CONSTRUCTION = 1 }
+        gold_cost = 75
+        build_time = 365
+        fort_level = 0.5
+        levy_size = 0.02
+        garrison_size = 0.05
+        ai_creation_factor = 90
+        pict = "GFX_castle_building"
+    }
+    
+    ca_watchtower_2 = {
+        desc = ca_watchtower_2_desc
+        trigger = { TECH_CASTLE_CONSTRUCTION = 3 }
+        prerequisites = { ca_watchtower_1 }
+        gold_cost = 125
+        build_time = 545
+        fort_level = 1.0
+        levy_size = 0.03
+        garrison_size = 0.08
+        ai_creation_factor = 85
+        pict = "GFX_castle_building"
+    }
+    
+    # Écuries royales
+    ca_royal_stables_1 = {
+        desc = ca_royal_stables_1_desc
+        trigger = { TECH_CASTLE_CONSTRUCTION = 2 }
+        gold_cost = 100
+        build_time = 455
+        light_infantry = 50
+        knights = 20
+        light_cavalry = 40
+        monthly_prestige = 0.1
+        ai_creation_factor = 80
+        pict = "GFX_castle_building"
+    }
+    
+    ca_royal_stables_2 = {
+        desc = ca_royal_stables_2_desc
+        trigger = { TECH_CASTLE_CONSTRUCTION = 4 }
+        prerequisites = { ca_royal_stables_1 }
+        gold_cost = 175
+        build_time = 730
+        light_infantry = 75
+        knights = 35
+        light_cavalry = 60
+        heavy_cavalry = 20
+        monthly_prestige = 0.2
+        ai_creation_factor = 75
+        pict = "GFX_castle_building"
+    }
+    
+    # Caserne d'élite
+    ca_elite_barracks_1 = {
+        desc = ca_elite_barracks_1_desc
+        trigger = { TECH_CASTLE_CONSTRUCTION = 3 }
+        gold_cost = 150
+        build_time = 545
+        heavy_infantry = 60
+        pikemen = 40
+        morale_defence = 0.05
+        ai_creation_factor = 85
+        pict = "GFX_castle_building"
+    }
+    
+    ca_elite_barracks_2 = {
+        desc = ca_elite_barracks_2_desc
+        trigger = { TECH_CASTLE_CONSTRUCTION = 5 }
+        prerequisites = { ca_elite_barracks_1 }
+        gold_cost = 250
+        build_time = 910
+        heavy_infantry = 100
+        pikemen = 60
+        heavy_cavalry = 30
+        morale_defence = 0.1
+        ai_creation_factor = 80
+        pict = "GFX_castle_building"
+    }
+    
+    # Salle des gardes
+    ca_guards_hall_1 = {
+        desc = ca_guards_hall_1_desc
+        trigger = { TECH_CASTLE_CONSTRUCTION = 2 }
+        gold_cost = 80
+        build_time = 365
+        heavy_infantry = 40
+        fort_level = 0.3
+        garrison_size = 0.1
+        ai_creation_factor = 95
+        pict = "GFX_castle_building"
+    }
+    
+    # Trésor du château
+    ca_treasury_1 = {
+        desc = ca_treasury_1_desc
+        trigger = { TECH_CASTLE_CONSTRUCTION = 2 }
+        gold_cost = 120
+        build_time = 455
+        tax_income = 0.15
+        monthly_prestige = 0.1
+        ai_creation_factor = 70
+        pict = "GFX_castle_building"
+    }
+    
+    ca_treasury_2 = {
+        desc = ca_treasury_2_desc
+        trigger = { TECH_CASTLE_CONSTRUCTION = 4 }
+        prerequisites = { ca_treasury_1 }
+        gold_cost = 200
+        build_time = 730
+        tax_income = 0.25
+        monthly_prestige = 0.2
+        ai_creation_factor = 65
+        pict = "GFX_castle_building"
+    }
+    
+    # Chapelle castrale
+    ca_chapel_1 = {
+        desc = ca_chapel_1_desc
+        trigger = { TECH_CASTLE_CONSTRUCTION = 1 }
+        gold_cost = 60
+        build_time = 275
+        monthly_piety = 0.1
+        garrison_size = 0.03
+        ai_creation_factor = 85
+        pict = "GFX_castle_building"
+    }
+    
+    ca_chapel_2 = {
+        desc = ca_chapel_2_desc
+        trigger = { TECH_CASTLE_CONSTRUCTION = 3 }
+        prerequisites = { ca_chapel_1 }
+        gold_cost = 100
+        build_time = 455
+        monthly_piety = 0.2
+        monthly_prestige = 0.1
+        garrison_size = 0.05
+        ai_creation_factor = 80
+        pict = "GFX_castle_building"
+    }
+    
+    # Salles de réception
+    ca_great_hall_1 = {
+        desc = ca_great_hall_1_desc
+        trigger = { TECH_CASTLE_CONSTRUCTION = 3 }
+        gold_cost = 140
+        build_time = 545
+        monthly_prestige = 0.3
+        tax_income = 0.05
+        ai_creation_factor = 75
+        pict = "GFX_castle_building"
+    }
+    
+    # Donjon mystérieux (effets spéciaux)
+    ca_mystic_tower = {
+        desc = ca_mystic_tower_desc
+        trigger = { 
+            TECH_CASTLE_CONSTRUCTION = 4
+            religion_group = pagan_group
+        }
+        gold_cost = 180
+        build_time = 730
+        fort_level = 1.5
+        monthly_piety = 0.15
+        levy_size = 0.02
+        ai_creation_factor = 40
+        pict = "GFX_castle_building"
+    }
+}
+
+# ============================================
+# CITES - NOUVEAUX BATIMENTS
+# ============================================
+city = {
+    # Comptoir commercial
+    ct_trading_post_1 = {
+        desc = ct_trading_post_1_desc
+        trigger = { TECH_CITY_CONSTRUCTION = 1 }
+        gold_cost = 80
+        build_time = 365
+        tax_income = 0.2
+        garrison_size = 0.03
+        ai_creation_factor = 95
+        pict = "GFX_city_building"
+    }
+    
+    ct_trading_post_2 = {
+        desc = ct_trading_post_2_desc
+        trigger = { TECH_CITY_CONSTRUCTION = 3 }
+        prerequisites = { ct_trading_post_1 }
+        gold_cost = 150
+        build_time = 545
+        tax_income = 0.35
+        garrison_size = 0.05
+        ai_creation_factor = 90
+        pict = "GFX_city_building"
+    }
+    
+    ct_trading_post_3 = {
+        desc = ct_trading_post_3_desc
+        trigger = { TECH_CITY_CONSTRUCTION = 5 }
+        prerequisites = { ct_trading_post_2 }
+        gold_cost = 250
+        build_time = 730
+        tax_income = 0.5
+        garrison_size = 0.08
+        ai_creation_factor = 85
+        pict = "GFX_city_building"
+    }
+    
+    # Banque locale
+    ct_bank_1 = {
+        desc = ct_bank_1_desc
+        trigger = { TECH_CITY_CONSTRUCTION = 3 }
+        gold_cost = 200
+        build_time = 730
+        tax_income = 0.25
+        monthly_prestige = 0.1
+        ai_creation_factor = 70
+        pict = "GFX_city_building"
+    }
+    
+    ct_bank_2 = {
+        desc = ct_bank_2_desc
+        trigger = { TECH_CITY_CONSTRUCTION = 5 }
+        prerequisites = { ct_bank_1 }
+        gold_cost = 350
+        build_time = 1095
+        tax_income = 0.4
+        monthly_prestige = 0.2
+        ai_creation_factor = 65
+        pict = "GFX_city_building"
+    }
+    
+    # Hôtel-Dieu / Hôpital
+    ct_hospital_1 = {
+        desc = ct_hospital_1_desc
+        trigger = { TECH_CITY_CONSTRUCTION = 2 }
+        gold_cost = 100
+        build_time = 455
+        disease_defence = 0.1
+        tax_income = -0.05
+        monthly_piety = 0.1
+        ai_creation_factor = 80
+        pict = "GFX_city_building"
+    }
+    
+    ct_hospital_2 = {
+        desc = ct_hospital_2_desc
+        trigger = { TECH_CITY_CONSTRUCTION = 4 }
+        prerequisites = { ct_hospital_1 }
+        gold_cost = 175
+        build_time = 730
+        disease_defence = 0.2
+        tax_income = -0.03
+        monthly_piety = 0.2
+        ai_creation_factor = 75
+        pict = "GFX_city_building"
+    }
+    
+    # Université / École de commerce
+    ct_university_1 = {
+        desc = ct_university_1_desc
+        trigger = { TECH_CITY_CONSTRUCTION = 4 }
+        gold_cost = 300
+        build_time = 1095
+        tax_income = 0.1
+        monthly_prestige = 0.2
+        ai_creation_factor = 60
+        pict = "GFX_city_building"
+    }
+    
+    ct_university_2 = {
+        desc = ct_university_2_desc
+        trigger = { TECH_CITY_CONSTRUCTION = 6 }
+        prerequisites = { ct_university_1 }
+        gold_cost = 500
+        build_time = 1460
+        tax_income = 0.2
+        monthly_prestige = 0.4
+        ai_creation_factor = 55
+        pict = "GFX_city_building"
+    }
+    
+    # Arsenal urbain
+    ct_arsenal_1 = {
+        desc = ct_arsenal_1_desc
+        trigger = { TECH_CITY_CONSTRUCTION = 3 }
+        gold_cost = 120
+        build_time = 545
+        archers = 50
+        fort_level = 0.3
+        garrison_size = 0.1
+        ai_creation_factor = 85
+        pict = "GFX_city_building"
+    }
+    
+    ct_arsenal_2 = {
+        desc = ct_arsenal_2_desc
+        trigger = { TECH_CITY_CONSTRUCTION = 5 }
+        prerequisites = { ct_arsenal_1 }
+        gold_cost = 200
+        build_time = 730
+        archers = 80
+        light_infantry = 40
+        fort_level = 0.5
+        garrison_size = 0.15
+        ai_creation_factor = 80
+        pict = "GFX_city_building"
+    }
+    
+    # Port de commerce (si province côtière)
+    ct_seaport_1 = {
+        desc = ct_seaport_1_desc
+        trigger = { 
+            TECH_CITY_CONSTRUCTION = 2
+            port = yes
+        }
+        gold_cost = 150
+        build_time = 545
+        tax_income = 0.25
+        garrison_size = 0.05
+        ai_creation_factor = 90
+        pict = "GFX_city_building"
+    }
+    
+    ct_seaport_2 = {
+        desc = ct_seaport_2_desc
+        trigger = { 
+            TECH_CITY_CONSTRUCTION = 4
+            port = yes
+        }
+        prerequisites = { ct_seaport_1 }
+        gold_cost = 250
+        build_time = 730
+        tax_income = 0.4
+        garrison_size = 0.08
+        ai_creation_factor = 85
+        pict = "GFX_city_building"
+    }
+    
+    # Quartier artisanal
+    ct_artisan_quarter_1 = {
+        desc = ct_artisan_quarter_1_desc
+        trigger = { TECH_CITY_CONSTRUCTION = 2 }
+        gold_cost = 90
+        build_time = 455
+        tax_income = 0.15
+        garrison_size = 0.04
+        ai_creation_factor = 88
+        pict = "GFX_city_building"
+    }
+    
+    ct_artisan_quarter_2 = {
+        desc = ct_artisan_quarter_2_desc
+        trigger = { TECH_CITY_CONSTRUCTION = 4 }
+        prerequisites = { ct_artisan_quarter_1 }
+        gold_cost = 160
+        build_time = 730
+        tax_income = 0.25
+        garrison_size = 0.06
+        ai_creation_factor = 85
+        pict = "GFX_city_building"
+    }
+    
+    # Théâtre / Amphithéâtre
+    ct_theater_1 = {
+        desc = ct_theater_1_desc
+        trigger = { TECH_CITY_CONSTRUCTION = 3 }
+        gold_cost = 130
+        build_time = 545
+        monthly_prestige = 0.15
+        tax_income = 0.05
+        ai_creation_factor = 65
+        pict = "GFX_city_building"
+    }
+}
+
+# ============================================
+# TEMPLES - NOUVEAUX BATIMENTS
+# ============================================
+temple = {
+    # Cloître
+    tp_cloister_1 = {
+        desc = tp_cloister_1_desc
+        trigger = { TECH_TEMPLE_CONSTRUCTION = 1 }
+        gold_cost = 70
+        build_time = 365
+        monthly_piety = 0.15
+        garrison_size = 0.03
+        ai_creation_factor = 90
+        pict = "GFX_temple_building"
+    }
+    
+    tp_cloister_2 = {
+        desc = tp_cloister_2_desc
+        trigger = { TECH_TEMPLE_CONSTRUCTION = 3 }
+        prerequisites = { tp_cloister_1 }
+        gold_cost = 120
+        build_time = 545
+        monthly_piety = 0.3
+        monthly_prestige = 0.05
+        garrison_size = 0.05
+        ai_creation_factor = 85
+        pict = "GFX_temple_building"
+    }
+    
+    # Scriptorium
+    tp_scriptorium_1 = {
+        desc = tp_scriptorium_1_desc
+        trigger = { TECH_TEMPLE_CONSTRUCTION = 2 }
+        gold_cost = 90
+        build_time = 455
+        monthly_piety = 0.1
+        monthly_prestige = 0.05
+        ai_creation_factor = 80
+        pict = "GFX_temple_building"
+    }
+    
+    tp_scriptorium_2 = {
+        desc = tp_scriptorium_2_desc
+        trigger = { TECH_TEMPLE_CONSTRUCTION = 4 }
+        prerequisites = { tp_scriptorium_1 }
+        gold_cost = 150
+        build_time = 730
+        monthly_piety = 0.2
+        monthly_prestige = 0.15
+        ai_creation_factor = 75
+        pict = "GFX_temple_building"
+    }
+    
+    # Hôpital monastique
+    tp_monastic_hospital_1 = {
+        desc = tp_monastic_hospital_1_desc
+        trigger = { TECH_TEMPLE_CONSTRUCTION = 2 }
+        gold_cost = 80
+        build_time = 455
+        disease_defence = 0.15
+        monthly_piety = 0.1
+        ai_creation_factor = 85
+        pict = "GFX_temple_building"
+    }
+    
+    tp_monastic_hospital_2 = {
+        desc = tp_monastic_hospital_2_desc
+        trigger = { TECH_TEMPLE_CONSTRUCTION = 4 }
+        prerequisites = { tp_monastic_hospital_1 }
+        gold_cost = 140
+        build_time = 730
+        disease_defence = 0.25
+        monthly_piety = 0.2
+        ai_creation_factor = 80
+        pict = "GFX_temple_building"
+    }
+    
+    # Cathédrale mineure
+    tp_cathedral_wing_1 = {
+        desc = tp_cathedral_wing_1_desc
+        trigger = { TECH_TEMPLE_CONSTRUCTION = 3 }
+        gold_cost = 150
+        build_time = 730
+        monthly_piety = 0.25
+        monthly_prestige = 0.1
+        garrison_size = 0.05
+        ai_creation_factor = 70
+        pict = "GFX_temple_building"
+    }
+    
+    tp_cathedral_wing_2 = {
+        desc = tp_cathedral_wing_2_desc
+        trigger = { TECH_TEMPLE_CONSTRUCTION = 5 }
+        prerequisites = { tp_cathedral_wing_1 }
+        gold_cost = 250
+        build_time = 1095
+        monthly_piety = 0.4
+        monthly_prestige = 0.2
+        garrison_size = 0.08
+        ai_creation_factor = 65
+        pict = "GFX_temple_building"
+    }
+    
+    # Tour de défense religieuse
+    tp_defense_tower_1 = {
+        desc = tp_defense_tower_1_desc
+        trigger = { TECH_TEMPLE_CONSTRUCTION = 2 }
+        gold_cost = 85
+        build_time = 455
+        fort_level = 0.5
+        garrison_size = 0.1
+        ai_creation_factor = 88
+        pict = "GFX_temple_building"
+    }
+    
+    # Reliquaire
+    tp_reliquary = {
+        desc = tp_reliquary_desc
+        trigger = { TECH_TEMPLE_CONSTRUCTION = 4 }
+        gold_cost = 200
+        build_time = 910
+        monthly_piety = 0.35
+        monthly_prestige = 0.15
+        ai_creation_factor = 50
+        pict = "GFX_temple_building"
+    }
+    
+    # Jardins monastiques
+    tp_gardens_1 = {
+        desc = tp_gardens_1_desc
+        trigger = { TECH_TEMPLE_CONSTRUCTION = 1 }
+        gold_cost = 50
+        build_time = 275
+        monthly_piety = 0.05
+        tax_income = 0.03
+        ai_creation_factor = 95
+        pict = "GFX_temple_building"
+    }
+    
+    tp_gardens_2 = {
+        desc = tp_gardens_2_desc
+        trigger = { TECH_TEMPLE_CONSTRUCTION = 3 }
+        prerequisites = { tp_gardens_1 }
+        gold_cost = 90
+        build_time = 455
+        monthly_piety = 0.1
+        tax_income = 0.05
+        monthly_prestige = 0.05
+        ai_creation_factor = 90
+        pict = "GFX_temple_building"
+    }
+    
+    # Pilier du saint
+    tp_holy_pillar = {
+        desc = tp_holy_pillar_desc
+        trigger = { 
+            TECH_TEMPLE_CONSTRUCTION = 5
+            OR = {
+                has_building = tp_bishopric_2
+                has_building = tp_cathedral_wing_1
+            }
+        }
+        gold_cost = 300
+        build_time = 1095
+        monthly_piety = 0.5
+        monthly_prestige = 0.3
+        fort_level = 0.5
+        ai_creation_factor = 40
+        pict = "GFX_temple_building"
+    }
+}
+
+# ============================================
+# TRIBUS - NOUVEAUX BATIMENTS
+# ============================================
+tribe = {
+    # Enceinte fortifiée
+    tb_fortified_enclosure_1 = {
+        desc = tb_fortified_enclosure_1_desc
+        trigger = { TECH_FORTIFICATIONS_CONSTRUCTION = 1 }
+        gold_cost = 50
+        build_time = 275
+        fort_level = 0.3
+        garrison_size = 0.05
+        ai_creation_factor = 95
+        pict = "GFX_tribal_building"
+    }
+    
+    tb_fortified_enclosure_2 = {
+        desc = tb_fortified_enclosure_2_desc
+        trigger = { TECH_FORTIFICATIONS_CONSTRUCTION = 3 }
+        prerequisites = { tb_fortified_enclosure_1 }
+        gold_cost = 90
+        build_time = 455
+        fort_level = 0.6
+        garrison_size = 0.1
+        ai_creation_factor = 90
+        pict = "GFX_tribal_building"
+    }
+    
+    # Hutte du chef
+    tb_chieftain_hut_1 = {
+        desc = tb_chieftain_hut_1_desc
+        trigger = { TECH_CASTLE_CONSTRUCTION = 1 }
+        gold_cost = 40
+        build_time = 180
+        tax_income = 0.05
+        monthly_prestige = 0.1
+        ai_creation_factor = 85
+        pict = "GFX_tribal_building"
+    }
+    
+    tb_chieftain_hut_2 = {
+        desc = tb_chieftain_hut_2_desc
+        trigger = { TECH_CASTLE_CONSTRUCTION = 3 }
+        prerequisites = { tb_chieftain_hut_1 }
+        gold_cost = 70
+        build_time = 365
+        tax_income = 0.1
+        monthly_prestige = 0.2
+        ai_creation_factor = 80
+        pict = "GFX_tribal_building"
+    }
+    
+    # Autel tribal
+    tb_tribal_altar_1 = {
+        desc = tb_tribal_altar_1_desc
+        trigger = { TECH_TEMPLE_CONSTRUCTION = 1 }
+        gold_cost = 30
+        build_time = 180
+        monthly_piety = 0.1
+        ai_creation_factor = 90
+        pict = "GFX_tribal_building"
+    }
+    
+    tb_tribal_altar_2 = {
+        desc = tb_tribal_altar_2_desc
+        trigger = { TECH_TEMPLE_CONSTRUCTION = 3 }
+        prerequisites = { tb_tribal_altar_1 }
+        gold_cost = 60
+        build_time = 365
+        monthly_piety = 0.2
+        monthly_prestige = 0.05
+        ai_creation_factor = 85
+        pict = "GFX_tribal_building"
+    }
+    
+    # Champ d'entraînement
+    tb_training_ground_1 = {
+        desc = tb_training_ground_1_desc
+        trigger = { TECH_CASTLE_CONSTRUCTION = 1 }
+        gold_cost = 35
+        build_time = 180
+        light_infantry = 40
+        archers = 20
+        ai_creation_factor = 95
+        pict = "GFX_tribal_building"
+    }
+    
+    tb_training_ground_2 = {
+        desc = tb_training_ground_2_desc
+        trigger = { TECH_CASTLE_CONSTRUCTION = 3 }
+        prerequisites = { tb_training_ground_1 }
+        gold_cost = 65
+        build_time = 365
+        light_infantry = 70
+        archers = 40
+        light_cavalry = 20
+        ai_creation_factor = 90
+        pict = "GFX_tribal_building"
+    }
+    
+    # Marché tribal
+    tb_tribal_market_1 = {
+        desc = tb_tribal_market_1_desc
+        trigger = { TECH_CITY_CONSTRUCTION = 1 }
+        gold_cost = 45
+        build_time = 275
+        tax_income = 0.1
+        ai_creation_factor = 88
+        pict = "GFX_tribal_building"
+    }
+    
+    tb_tribal_market_2 = {
+        desc = tb_tribal_market_2_desc
+        trigger = { TECH_CITY_CONSTRUCTION = 3 }
+        prerequisites = { tb_tribal_market_1 }
+        gold_cost = 80
+        build_time = 455
+        tax_income = 0.2
+        ai_creation_factor = 85
+        pict = "GFX_tribal_building"
+    }
+    
+    # Forge tribale
+    tb_tribal_forge_1 = {
+        desc = tb_tribal_forge_1_desc
+        trigger = { TECH_CASTLE_CONSTRUCTION = 2 }
+        gold_cost = 55
+        build_time = 365
+        light_infantry = 20
+        heavy_infantry = 10
+        ai_creation_factor = 80
+        pict = "GFX_tribal_building"
+    }
+    
+    tb_tribal_forge_2 = {
+        desc = tb_tribal_forge_2_desc
+        trigger = { TECH_CASTLE_CONSTRUCTION = 4 }
+        prerequisites = { tb_tribal_forge_1 }
+        gold_cost = 100
+        build_time = 545
+        light_infantry = 30
+        heavy_infantry = 20
+        pikemen = 15
+        ai_creation_factor = 75
+        pict = "GFX_tribal_building"
+    }
+    
+    # Totem sacré
+    tb_sacred_totem = {
+        desc = tb_sacred_totem_desc
+        trigger = { 
+            TECH_TEMPLE_CONSTRUCTION = 2
+            religion_group = pagan_group
+        }
+        gold_cost = 80
+        build_time = 455
+        monthly_piety = 0.25
+        monthly_prestige = 0.1
+        morale_defence = 0.05
+        ai_creation_factor = 60
+        pict = "GFX_tribal_building"
+    }
+    
+    # Longhouse
+    tb_longhouse_1 = {
+        desc = tb_longhouse_1_desc
+        trigger = { TECH_CASTLE_CONSTRUCTION = 2 }
+        gold_cost = 50
+        build_time = 275
+        tax_income = 0.05
+        monthly_prestige = 0.05
+        garrison_size = 0.05
+        ai_creation_factor = 90
+        pict = "GFX_tribal_building"
+    }
+    
+    tb_longhouse_2 = {
+        desc = tb_longhouse_2_desc
+        trigger = { TECH_CASTLE_CONSTRUCTION = 4 }
+        prerequisites = { tb_longhouse_1 }
+        gold_cost = 95
+        build_time = 455
+        tax_income = 0.1
+        monthly_prestige = 0.1
+        garrison_size = 0.1
+        fort_level = 0.2
+        ai_creation_factor = 85
+        pict = "GFX_tribal_building"
+    }
+    
+    # Champs irrigués
+    tb_irrigated_fields_1 = {
+        desc = tb_irrigated_fields_1_desc
+        trigger = { TECH_CITY_CONSTRUCTION = 1 }
+        gold_cost = 40
+        build_time = 275
+        tax_income = 0.1
+        ai_creation_factor = 92
+        pict = "GFX_tribal_building"
+    }
+    
+    tb_irrigated_fields_2 = {
+        desc = tb_irrigated_fields_2_desc
+        trigger = { TECH_CITY_CONSTRUCTION = 3 }
+        prerequisites = { tb_irrigated_fields_1 }
+        gold_cost = 75
+        build_time = 455
+        tax_income = 0.2
+        ai_creation_factor = 88
+        pict = "GFX_tribal_building"
+    }
+}
+
+# ============================================
+# BATIMENTS SPECIAUX - FORTS ET TRADE POSTS
+# ============================================
+fort = {
+    # Tour de garde renforcée
+    ft_watchtower_enhanced_1 = {
+        desc = ft_watchtower_enhanced_1_desc
+        trigger = { TECH_FORTIFICATIONS_CONSTRUCTION = 2 }
+        gold_cost = 100
+        build_time = 455
+        fort_level = 1.0
+        garrison_size = 0.15
+        ai_creation_factor = 90
+        pict = "GFX_fort_building"
+    }
+    
+    ft_watchtower_enhanced_2 = {
+        desc = ft_watchtower_enhanced_2_desc
+        trigger = { TECH_FORTIFICATIONS_CONSTRUCTION = 4 }
+        prerequisites = { ft_watchtower_enhanced_1 }
+        gold_cost = 180
+        build_time = 730
+        fort_level = 1.5
+        garrison_size = 0.25
+        ai_creation_factor = 85
+        pict = "GFX_fort_building"
+    }
+    
+    # Bastion
+    ft_bastion_1 = {
+        desc = ft_bastion_1_desc
+        trigger = { TECH_FORTIFICATIONS_CONSTRUCTION = 3 }
+        gold_cost = 200
+        build_time = 730
+        fort_level = 2.0
+        garrison_size = 0.3
+        ai_creation_factor = 75
+        pict = "GFX_fort_building"
+    }
+    
+    ft_bastion_2 = {
+        desc = ft_bastion_2_desc
+        trigger = { TECH_FORTIFICATIONS_CONSTRUCTION = 5 }
+        prerequisites = { ft_bastion_1 }
+        gold_cost = 350
+        build_time = 1095
+        fort_level = 3.0
+        garrison_size = 0.4
+        ai_creation_factor = 70
+        pict = "GFX_fort_building"
+    }
+}
+
+trade_post = {
+    # Entrepôt commercial
+    tp_warehouse_1 = {
+        desc = tp_warehouse_1_desc
+        trigger = { TECH_CITY_CONSTRUCTION = 2 }
+        gold_cost = 80
+        build_time = 365
+        tax_income = 0.2
+        ai_creation_factor = 90
+        pict = "GFX_trade_post_building"
+    }
+    
+    tp_warehouse_2 = {
+        desc = tp_warehouse_2_desc
+        trigger = { TECH_CITY_CONSTRUCTION = 4 }
+        prerequisites = { tp_warehouse_1 }
+        gold_cost = 150
+        build_time = 545
+        tax_income = 0.35
+        ai_creation_factor = 85
+        pict = "GFX_trade_post_building"
+    }
+    
+    # Quai renforcé
+    tp_reinforced_dock_1 = {
+        desc = tp_reinforced_dock_1_desc
+        trigger = { TECH_CITY_CONSTRUCTION = 3 }
+        gold_cost = 120
+        build_time = 455
+        tax_income = 0.25
+        garrison_size = 0.05
+        ai_creation_factor = 88
+        pict = "GFX_trade_post_building"
+    }
+    
+    tp_reinforced_dock_2 = {
+        desc = tp_reinforced_dock_2_desc
+        trigger = { TECH_CITY_CONSTRUCTION = 5 }
+        prerequisites = { tp_reinforced_dock_1 }
+        gold_cost = 220
+        build_time = 730
+        tax_income = 0.4
+        garrison_size = 0.08
+        ai_creation_factor = 83
+        pict = "GFX_trade_post_building"
+    }
+}
+
+# ============================================
+# MODIFICATEURS DE PROVINCE (EFFETS DES BATIMENTS)
+# ============================================
+# Ces modificateurs sont appliqués via les events

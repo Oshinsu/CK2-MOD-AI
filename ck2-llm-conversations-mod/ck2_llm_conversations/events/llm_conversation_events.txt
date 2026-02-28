@@ -1,0 +1,884 @@
+# LLM Conversations - Events
+# Evenements pour les dialogues avec IA
+
+namespace = llm_conv
+
+# ============================================
+# EVENT 1 : Selection du personnage a qui parler
+# ============================================
+character_event = {
+    id = llm_conv.1
+    desc = llm_conv_1_desc
+    picture = GFX_evt_courier
+    border = GFX_event_normal_frame_religion
+    
+    is_triggered_only = yes
+    
+    option = {
+        name = llm_conv_1_opt_a  # Parler avec un vassal
+        trigger = {
+            any_vassal = {
+                is_incapable = no
+                prisoner = no
+            }
+        }
+        any_vassal = {
+            limit = {
+                is_incapable = no
+                prisoner = no
+            }
+            save_event_target_as = target_character
+        }
+        character_event = { id = llm_conv.10 }
+    }
+    
+    option = {
+        name = llm_conv_1_opt_b  # Parler avec un conseiller
+        trigger = {
+            any_courtier = {
+                is_councillor = yes
+                is_incapable = no
+                prisoner = no
+            }
+        }
+        any_courtier = {
+            limit = {
+                is_councillor = yes
+                is_incapable = no
+                prisoner = no
+            }
+            save_event_target_as = target_character
+        }
+        character_event = { id = llm_conv.10 }
+    }
+    
+    option = {
+        name = llm_conv_1_opt_c  # Parler avec son souverain
+        trigger = {
+            liege = {
+                NOT = { character = ROOT }
+                is_incapable = no
+                prisoner = no
+            }
+        }
+        liege = {
+            save_event_target_as = target_character
+        }
+        character_event = { id = llm_conv.10 }
+    }
+    
+    option = {
+        name = llm_conv_1_opt_d  # Parler avec son epoux
+        trigger = {
+            is_married = yes
+            spouse = {
+                is_incapable = no
+                prisoner = no
+            }
+        }
+        spouse = {
+            save_event_target_as = target_character
+        }
+        character_event = { id = llm_conv.10 }
+    }
+    
+    option = {
+        name = llm_conv_1_opt_e  # Parler avec un ami
+        trigger = {
+            any_friend = {
+                is_incapable = no
+                prisoner = no
+            }
+        }
+        any_friend = {
+            limit = {
+                is_incapable = no
+                prisoner = no
+            }
+            save_event_target_as = target_character
+        }
+        character_event = { id = llm_conv.10 }
+    }
+    
+    option = {
+        name = llm_conv_1_opt_f  # Parler avec un rival
+        trigger = {
+            any_rival = {
+                is_incapable = no
+                prisoner = no
+            }
+        }
+        any_rival = {
+            limit = {
+                is_incapable = no
+                prisoner = no
+            }
+            save_event_target_as = target_character
+        }
+        character_event = { id = llm_conv.10 }
+    }
+    
+    option = {
+        name = EVTOPT_CANCEL
+    }
+}
+
+# ============================================
+# EVENT 10 : Preparation des donnees pour le LLM
+# ============================================
+character_event = {
+    id = llm_conv.10
+    hide_window = yes
+    
+    is_triggered_only = yes
+    
+    immediate = {
+        # Sauvegarder toutes les informations du joueur
+        save_event_target_as = player_character
+        
+        # Sauvegarder le contexte du personnage cible
+        event_target:target_character = {
+            # Nom et titre
+            set_variable = {
+                which = llm_char_name
+                value = 0
+            }
+            
+            # Les donnees seront extraites par le backend
+            # On ne peut pas passer de texte complexe directement
+            # On utilise des flags pour indiquer les traits principaux
+            
+            if = {
+                limit = { trait = ambitious }
+                set_character_flag = llm_trait_ambitious
+            }
+            if = {
+                limit = { trait = humble }
+                set_character_flag = llm_trait_humble
+            }
+            if = {
+                limit = { trait = brave }
+                set_character_flag = llm_trait_brave
+            }
+            if = {
+                limit = { trait = craven }
+                set_character_flag = llm_trait_craven
+            }
+            if = {
+                limit = { trait = cruel }
+                set_character_flag = llm_trait_cruel
+            }
+            if = {
+                limit = { trait = kind }
+                set_character_flag = llm_trait_kind
+            }
+            if = {
+                limit = { trait = deceitful }
+                set_character_flag = llm_trait_deceitful
+            }
+            if = {
+                limit = { trait = honest }
+                set_character_flag = llm_trait_honest
+            }
+            if = {
+                limit = { trait = greedy }
+                set_character_flag = llm_trait_greedy
+            }
+            if = {
+                limit = { trait = charitable }
+                set_character_flag = llm_trait_charitable
+            }
+            if = {
+                limit = { trait = wroth }
+                set_character_flag = llm_trait_wroth
+            }
+            if = {
+                limit = { trait = patient }
+                set_character_flag = llm_trait_patient
+            }
+            if = {
+                limit = { trait = proud }
+                set_character_flag = llm_trait_proud
+            }
+            if = {
+                limit = { trait = lustful }
+                set_character_flag = llm_trait_lustful
+            }
+            if = {
+                limit = { trait = chaste }
+                set_character_flag = llm_trait_chaste
+            }
+            if = {
+                limit = { trait = envious }
+                set_character_flag = llm_trait_envious
+            }
+            if = {
+                limit = { trait = content }
+                set_character_flag = llm_trait_content
+            }
+            if = {
+                limit = { trait = gluttonous }
+                set_character_flag = llm_trait_gluttonous
+            }
+            if = {
+                limit = { trait = temperate }
+                set_character_flag = llm_trait_temperate
+            }
+            if = {
+                limit = { trait = slothful }
+                set_character_flag = llm_trait_slothful
+            }
+            if = {
+                limit = { trait = diligent }
+                set_character_flag = llm_trait_diligent
+            }
+            if = {
+                limit = { trait = paranoid }
+                set_character_flag = llm_trait_paranoid
+            }
+            if = {
+                limit = { trait = trusting }
+                set_character_flag = llm_trait_trusting
+            }
+            if = {
+                limit = { trait = cynical }
+                set_character_flag = llm_trait_cynical
+            }
+            if = {
+                limit = { trait = zealous }
+                set_character_flag = llm_trait_zealous
+            }
+            if = {
+                limit = { trait = homosexual }
+                set_character_flag = llm_trait_homosexual
+            }
+            if = {
+                limit = { trait = dwarf }
+                set_character_flag = llm_trait_dwarf
+            }
+            if = {
+                limit = { trait = hunchback }
+                set_character_flag = llm_trait_hunchback
+            }
+            if = {
+                limit = { trait = lunatic }
+                set_character_flag = llm_trait_lunatic
+            }
+            if = {
+                limit = { trait = possessed }
+                set_character_flag = llm_trait_possessed
+            }
+            if = {
+                limit = { trait = inbred }
+                set_character_flag = llm_trait_inbred
+            }
+            if = {
+                limit = { trait = genius }
+                set_character_flag = llm_trait_genius
+            }
+            if = {
+                limit = { trait = quick }
+                set_character_flag = llm_trait_quick
+            }
+            if = {
+                limit = { trait = slow }
+                set_character_flag = llm_trait_slow
+            }
+            if = {
+                limit = { trait = imbecile }
+                set_character_flag = llm_trait_imbecile
+            }
+            if = {
+                limit = { trait = strong }
+                set_character_flag = llm_trait_strong
+            }
+            if = {
+                limit = { trait = weak }
+                set_character_flag = llm_trait_weak
+            }
+            if = {
+                limit = { trait = attractive }
+                set_character_flag = llm_trait_attractive
+            }
+            if = {
+                limit = { trait = ugly }
+                set_character_flag = llm_trait_ugly
+            }
+            
+            # Relation avec le joueur
+            if = {
+                limit = { is_friend = ROOT }
+                set_character_flag = llm_relation_friend
+            }
+            if = {
+                limit = { is_rival = ROOT }
+                set_character_flag = llm_relation_rival
+            }
+            if = {
+                limit = { is_lover = ROOT }
+                set_character_flag = llm_relation_lover
+            }
+            if = {
+                limit = { is_spouse = ROOT }
+                set_character_flag = llm_relation_spouse
+            }
+            if = {
+                limit = { is_vassal = ROOT }
+                set_character_flag = llm_relation_vassal
+            }
+            if = {
+                limit = { liege = { character = ROOT } }
+                set_character_flag = llm_relation_liege
+            }
+            if = {
+                limit = { is_councillor = yes }
+                set_character_flag = llm_relation_councillor
+            }
+            if = {
+                limit = { 
+                    is_dynasty_member = ROOT
+                    NOT = { character = ROOT }
+                }
+                set_character_flag = llm_relation_dynasty
+            }
+            if = {
+                limit = { has_claim = ROOT }
+                set_character_flag = llm_relation_claimant
+            }
+            
+            # Informations de base
+            if = {
+                limit = { is_female = yes }
+                set_character_flag = llm_is_female
+            }
+            if = {
+                limit = { age < 16 }
+                set_character_flag = llm_is_child
+            }
+            if = {
+                limit = { age >= 16 age < 30 }
+                set_character_flag = llm_is_young
+            }
+            if = {
+                limit = { age >= 30 age < 50 }
+                set_character_flag = llm_is_adult
+            }
+            if = {
+                limit = { age >= 50 age < 70 }
+                set_character_flag = llm_is_mature
+            }
+            if = {
+                limit = { age >= 70 }
+                set_character_flag = llm_is_elderly
+            }
+            
+            # Situation politique
+            if = {
+                limit = { tier = COUNT }
+                set_character_flag = llm_tier_count
+            }
+            if = {
+                limit = { tier = DUKE }
+                set_character_flag = llm_tier_duke
+            }
+            if = {
+                limit = { tier = KING }
+                set_character_flag = llm_tier_king
+            }
+            if = {
+                limit = { tier = EMPEROR }
+                set_character_flag = llm_tier_emperor
+            }
+            if = {
+                limit = { is_married = yes }
+                set_character_flag = llm_is_married
+            }
+            if = {
+                limit = { has_concubines = yes }
+                set_character_flag = llm_has_concubines
+            }
+            if = {
+                limit = { num_of_children > 0 }
+                set_character_flag = llm_has_children
+            }
+            if = {
+                limit = { is_heir = yes }
+                set_character_flag = llm_is_heir
+            }
+            if = {
+                limit = { is_pretender = yes }
+                set_character_flag = llm_is_pretender
+            }
+            if = {
+                limit = { is_faction_leader = yes }
+                set_character_flag = llm_faction_leader
+            }
+            if = {
+                limit = { is_at_war = yes }
+                set_character_flag = llm_at_war
+            }
+            if = {
+                limit = { is_in_prison = yes }
+                set_character_flag = llm_in_prison
+            }
+            if = {
+                limit = { is_ill = yes }
+                set_character_flag = llm_is_ill
+            }
+            if = {
+                limit = { is_incapable = yes }
+                set_character_flag = llm_is_incapable
+            }
+            if = {
+                limit = { has_any_bastard = yes }
+                set_character_flag = llm_has_bastards
+            }
+            if = {
+                limit = { is_excommunicated = yes }
+                set_character_flag = llm_excommunicated
+            }
+            
+            # Religion et culture
+            set_character_flag = llm_religion_set
+            set_character_flag = llm_culture_set
+        }
+        
+        # Stocker la position geographique (approximative)
+        if = {
+            limit = { capital_scope = { region = world_europe } }
+            set_character_flag = llm_region_europe
+        }
+        if = {
+            limit = { capital_scope = { region = world_middle_east } }
+            set_character_flag = llm_region_middle_east
+        }
+        if = {
+            limit = { capital_scope = { region = world_india } }
+            set_character_flag = llm_region_india
+        }
+        if = {
+            limit = { capital_scope = { region = world_africa } }
+            set_character_flag = llm_region_africa
+        }
+        
+        # Marquer que la requete est prete
+        set_character_flag = llm_request_ready
+        
+        # Passer a l'event suivant
+        character_event = { id = llm_conv.20 days = 1 }
+    }
+}
+
+# ============================================
+# EVENT 20 : Interface avec le backend (simulation)
+# ============================================
+character_event = {
+    id = llm_conv.20
+    desc = llm_conv_20_desc
+    picture = GFX_evt_thinking
+    border = GFX_event_normal_frame_economy
+    
+    is_triggered_only = yes
+    
+    option = {
+        name = llm_conv_20_opt_a  # Saluer
+        set_character_flag = llm_intent_greet
+        character_event = { id = llm_conv.30 }
+    }
+    
+    option = {
+        name = llm_conv_20_opt_b  # Demander conseil politique
+        trigger = {
+            event_target:target_character = {
+                OR = {
+                    is_friend = ROOT
+                    liege = { character = ROOT }
+                    is_vassal = ROOT
+                }
+            }
+        }
+        set_character_flag = llm_intent_political_advice
+        character_event = { id = llm_conv.30 }
+    }
+    
+    option = {
+        name = llm_conv_20_opt_c  # Parler de la famille
+        trigger = {
+            OR = {
+                is_married = event_target:target_character
+                is_dynasty_member = event_target:target_character
+                event_target:target_character = { 
+                    OR = {
+                        is_dynasty_member = ROOT
+                        is_spouse = ROOT
+                    }
+                }
+            }
+        }
+        set_character_flag = llm_intent_family
+        character_event = { id = llm_conv.30 }
+    }
+    
+    option = {
+        name = llm_conv_20_opt_d  # Proposer alliance/complot
+        trigger = {
+            OR = {
+                is_friend = event_target:target_character
+                event_target:target_character = { is_rival = ROOT }
+            }
+        }
+        set_character_flag = llm_intent_intrigue
+        character_event = { id = llm_conv.30 }
+    }
+    
+    option = {
+        name = llm_conv_20_opt_e  # Menacer/Intimider
+        trigger = {
+            OR = {
+                is_rival = event_target:target_character
+                event_target:target_character = { liege = { character = ROOT } }
+                event_target:target_character = { is_vassal = ROOT }
+            }
+        }
+        set_character_flag = llm_intent_threaten
+        character_event = { id = llm_conv.30 }
+    }
+    
+    option = {
+        name = llm_conv_20_opt_f  # Demandes religieuses
+        trigger = {
+            event_target:target_character = {
+                OR = {
+                    is_theocratic_ruler = yes
+                    has_job_title = court_chaplain
+                    trait = zealous
+                }
+            }
+        }
+        set_character_flag = llm_intent_religious
+        character_event = { id = llm_conv.30 }
+    }
+    
+    option = {
+        name = llm_conv_20_opt_g  # Flirter/Seduction
+        trigger = {
+            OR = {
+                is_married = event_target:target_character
+                is_consort = event_target:target_character
+                AND = {
+                    is_adult = yes
+                    event_target:target_character = { is_adult = yes }
+                    OR = {
+                        is_married = no
+                        event_target:target_character = { is_married = no }
+                    }
+                }
+            }
+        }
+        set_character_flag = llm_intent_romance
+        character_event = { id = llm_conv.30 }
+    }
+    
+    option = {
+        name = EVTOPT_CANCEL
+        clr_character_flag = llm_request_ready
+        hidden_tooltip = {
+            event_target:target_character = {
+                clr_character_flag = llm_trait_ambitious
+                clr_character_flag = llm_trait_humble
+                clr_character_flag = llm_trait_brave
+                clr_character_flag = llm_trait_craven
+                clr_character_flag = llm_trait_cruel
+                clr_character_flag = llm_trait_kind
+                clr_character_flag = llm_trait_deceitful
+                clr_character_flag = llm_trait_honest
+                clr_character_flag = llm_trait_greedy
+                clr_character_flag = llm_trait_charitable
+                clr_character_flag = llm_trait_wroth
+                clr_character_flag = llm_trait_patient
+                clr_character_flag = llm_trait_proud
+                clr_character_flag = llm_trait_lustful
+                clr_character_flag = llm_trait_chaste
+                clr_character_flag = llm_trait_envious
+                clr_character_flag = llm_trait_content
+                clr_character_flag = llm_trait_gluttonous
+                clr_character_flag = llm_trait_temperate
+                clr_character_flag = llm_trait_slothful
+                clr_character_flag = llm_trait_diligent
+                clr_character_flag = llm_trait_paranoid
+                clr_character_flag = llm_trait_trusting
+                clr_character_flag = llm_trait_cynical
+                clr_character_flag = llm_trait_zealous
+                clr_character_flag = llm_trait_homosexual
+                clr_character_flag = llm_trait_dwarf
+                clr_character_flag = llm_trait_hunchback
+                clr_character_flag = llm_trait_lunatic
+                clr_character_flag = llm_trait_possessed
+                clr_character_flag = llm_trait_inbred
+                clr_character_flag = llm_trait_genius
+                clr_character_flag = llm_trait_quick
+                clr_character_flag = llm_trait_slow
+                clr_character_flag = llm_trait_imbecile
+                clr_character_flag = llm_trait_strong
+                clr_character_flag = llm_trait_weak
+                clr_character_flag = llm_trait_attractive
+                clr_character_flag = llm_trait_ugly
+                clr_character_flag = llm_relation_friend
+                clr_character_flag = llm_relation_rival
+                clr_character_flag = llm_relation_lover
+                clr_character_flag = llm_relation_spouse
+                clr_character_flag = llm_relation_vassal
+                clr_character_flag = llm_relation_liege
+                clr_character_flag = llm_relation_councillor
+                clr_character_flag = llm_relation_dynasty
+                clr_character_flag = llm_relation_claimant
+                clr_character_flag = llm_is_female
+                clr_character_flag = llm_is_child
+                clr_character_flag = llm_is_young
+                clr_character_flag = llm_is_adult
+                clr_character_flag = llm_is_mature
+                clr_character_flag = llm_is_elderly
+                clr_character_flag = llm_tier_count
+                clr_character_flag = llm_tier_duke
+                clr_character_flag = llm_tier_king
+                clr_character_flag = llm_tier_emperor
+                clr_character_flag = llm_is_married
+                clr_character_flag = llm_has_concubines
+                clr_character_flag = llm_has_children
+                clr_character_flag = llm_is_heir
+                clr_character_flag = llm_is_pretender
+                clr_character_flag = llm_faction_leader
+                clr_character_flag = llm_at_war
+                clr_character_flag = llm_in_prison
+                clr_character_flag = llm_is_ill
+                clr_character_flag = llm_is_incapable
+                clr_character_flag = llm_has_bastards
+                clr_character_flag = llm_excommunicated
+                clr_character_flag = llm_religion_set
+                clr_character_flag = llm_culture_set
+                clr_character_flag = llm_region_europe
+                clr_character_flag = llm_region_middle_east
+                clr_character_flag = llm_region_india
+                clr_character_flag = llm_region_africa
+            }
+        }
+    }
+}
+
+# ============================================
+# EVENT 30 : Generation de la reponse (simulee)
+# Dans la version complete, cela appellerait l'API
+# ============================================
+character_event = {
+    id = llm_conv.30
+    desc = llm_conv_30_desc
+    picture = GFX_evt_emissary
+    border = GFX_event_normal_frame_diplomacy
+    
+    is_triggered_only = yes
+    
+    immediate = {
+        # Generer une reponse basee sur les traits et l'intention
+        # Dans la version avec backend, ceci serait remplace par l'appel API
+        
+        random_list = {
+            10 = {
+                set_character_flag = llm_response_positive
+                modifier = {
+                    factor = 2
+                    event_target:target_character = { 
+                        OR = {
+                            trait = kind
+                            trait = charitable
+                            is_friend = ROOT
+                        }
+                    }
+                }
+            }
+            10 = {
+                set_character_flag = llm_response_negative
+                modifier = {
+                    factor = 2
+                    event_target:target_character = { 
+                        OR = {
+                            trait = cruel
+                            trait = wroth
+                            is_rival = ROOT
+                        }
+                    }
+                }
+            }
+            10 = {
+                set_character_flag = llm_response_neutral
+                modifier = {
+                    factor = 1.5
+                    event_target:target_character = { 
+                        OR = {
+                            trait = patient
+                            trait = content
+                        }
+                    }
+                }
+            }
+            10 = {
+                set_character_flag = llm_response_intrigued
+                modifier = {
+                    factor = 2
+                    event_target:target_character = { 
+                        OR = {
+                            trait = ambitious
+                            trait = deceitful
+                        }
+                    }
+                }
+            }
+        }
+        
+        # Modifier les relations en fonction de la reponse
+        if = {
+            limit = { has_character_flag = llm_response_positive }
+            event_target:target_character = {
+                opinion = {
+                    modifier = pleased
+                    who = ROOT
+                }
+            }
+        }
+        if = {
+            limit = { has_character_flag = llm_response_negative }
+            event_target:target_character = {
+                opinion = {
+                    modifier = disappointed
+                    who = ROOT
+                }
+            }
+        }
+    }
+    
+    option = {
+        name = llm_conv_30_opt_continue  # Continuer la conversation
+        trigger = {
+            NOT = { has_character_flag = llm_response_negative }
+        }
+        character_event = { id = llm_conv.20 }
+    }
+    
+    option = {
+        name = llm_conv_30_opt_end  # Terminer la conversation
+        clr_character_flag = llm_request_ready
+        clr_character_flag = llm_intent_greet
+        clr_character_flag = llm_intent_political_advice
+        clr_character_flag = llm_intent_family
+        clr_character_flag = llm_intent_intrigue
+        clr_character_flag = llm_intent_threaten
+        clr_character_flag = llm_intent_religious
+        clr_character_flag = llm_intent_romance
+        clr_character_flag = llm_response_positive
+        clr_character_flag = llm_response_negative
+        clr_character_flag = llm_response_neutral
+        clr_character_flag = llm_response_intrigued
+        
+        hidden_tooltip = {
+            event_target:target_character = {
+                clr_character_flag = llm_trait_ambitious
+                clr_character_flag = llm_trait_humble
+                clr_character_flag = llm_trait_brave
+                clr_character_flag = llm_trait_craven
+                clr_character_flag = llm_trait_cruel
+                clr_character_flag = llm_trait_kind
+                clr_character_flag = llm_trait_deceitful
+                clr_character_flag = llm_trait_honest
+                clr_character_flag = llm_trait_greedy
+                clr_character_flag = llm_trait_charitable
+                clr_character_flag = llm_trait_wroth
+                clr_character_flag = llm_trait_patient
+                clr_character_flag = llm_trait_proud
+                clr_character_flag = llm_trait_lustful
+                clr_character_flag = llm_trait_chaste
+                clr_character_flag = llm_trait_envious
+                clr_character_flag = llm_trait_content
+                clr_character_flag = llm_trait_gluttonous
+                clr_character_flag = llm_trait_temperate
+                clr_character_flag = llm_trait_slothful
+                clr_character_flag = llm_trait_diligent
+                clr_character_flag = llm_trait_paranoid
+                clr_character_flag = llm_trait_trusting
+                clr_character_flag = llm_trait_cynical
+                clr_character_flag = llm_trait_zealous
+                clr_character_flag = llm_trait_homosexual
+                clr_character_flag = llm_trait_dwarf
+                clr_character_flag = llm_trait_hunchback
+                clr_character_flag = llm_trait_lunatic
+                clr_character_flag = llm_trait_possessed
+                clr_character_flag = llm_trait_inbred
+                clr_character_flag = llm_trait_genius
+                clr_character_flag = llm_trait_quick
+                clr_character_flag = llm_trait_slow
+                clr_character_flag = llm_trait_imbecile
+                clr_character_flag = llm_trait_strong
+                clr_character_flag = llm_trait_weak
+                clr_character_flag = llm_trait_attractive
+                clr_character_flag = llm_trait_ugly
+                clr_character_flag = llm_relation_friend
+                clr_character_flag = llm_relation_rival
+                clr_character_flag = llm_relation_lover
+                clr_character_flag = llm_relation_spouse
+                clr_character_flag = llm_relation_vassal
+                clr_character_flag = llm_relation_liege
+                clr_character_flag = llm_relation_councillor
+                clr_character_flag = llm_relation_dynasty
+                clr_character_flag = llm_relation_claimant
+                clr_character_flag = llm_is_female
+                clr_character_flag = llm_is_child
+                clr_character_flag = llm_is_young
+                clr_character_flag = llm_is_adult
+                clr_character_flag = llm_is_mature
+                clr_character_flag = llm_is_elderly
+                clr_character_flag = llm_tier_count
+                clr_character_flag = llm_tier_duke
+                clr_character_flag = llm_tier_king
+                clr_character_flag = llm_tier_emperor
+                clr_character_flag = llm_is_married
+                clr_character_flag = llm_has_concubines
+                clr_character_flag = llm_has_children
+                clr_character_flag = llm_is_heir
+                clr_character_flag = llm_is_pretender
+                clr_character_flag = llm_faction_leader
+                clr_character_flag = llm_at_war
+                clr_character_flag = llm_in_prison
+                clr_character_flag = llm_is_ill
+                clr_character_flag = llm_is_incapable
+                clr_character_flag = llm_has_bastards
+                clr_character_flag = llm_excommunicated
+                clr_character_flag = llm_religion_set
+                clr_character_flag = llm_culture_set
+                clr_character_flag = llm_region_europe
+                clr_character_flag = llm_region_middle_east
+                clr_character_flag = llm_region_india
+                clr_character_flag = llm_region_africa
+            }
+        }
+    }
+}
+
+# ============================================
+# EVENT 100 : Debug - Activer le backend
+# ============================================
+character_event = {
+    id = llm_conv.100
+    desc = llm_conv_100_desc
+    picture = GFX_evt_book_carolingian
+    border = GFX_event_normal_frame_religion
+    
+    is_triggered_only = yes
+    
+    option = {
+        name = llm_conv_100_opt_yes
+        set_global_flag = llm_backend_active
+    }
+    
+    option = {
+        name = llm_conv_100_opt_no
+        clr_global_flag = llm_backend_active
+    }
+}

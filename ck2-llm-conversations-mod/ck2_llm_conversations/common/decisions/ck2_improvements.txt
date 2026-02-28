@@ -1,0 +1,584 @@
+# ============================================
+# CK2 IMPROVEMENTS - DECISIONS
+# Améliorations de qualité de vie pour CK2
+# ============================================
+
+# ============================================
+# 1. ANOBLISSEMENT DES ROTURIERS
+# ============================================
+decisions = {
+    # Decision principale : Anoblir un roturier
+    ennoble_commoner = {
+        is_high_prio = yes
+        
+        potential = {
+            ai = no
+            tier = DUKE
+            any_courtier = {
+                is_lowborn = yes
+                is_adult = yes
+                is_married = no
+                is_female = no
+                prisoner = no
+            }
+        }
+        
+        allow = {
+            prestige = 100
+            wealth = 50
+        }
+        
+        effect = {
+            prestige = -100
+            wealth = -50
+            
+            hidden_tooltip = {
+                character_event = { id = ck2imp.1 }
+            }
+        }
+        
+        revoke_allowed = {
+            always = no
+        }
+        
+        ai_will_do = {
+            factor = 0
+        }
+    }
+    
+    # Decision : Promouvoir un roturier au conseil
+    promote_council_commoner = {
+        is_high_prio = yes
+        
+        potential = {
+            ai = no
+            any_courtier = {
+                is_lowborn = yes
+                is_adult = yes
+                prisoner = no
+                OR = {
+                    # Qualités pour le conseil
+                    diplomacy = 12
+                    martial = 12
+                    stewardship = 12
+                    intrigue = 12
+                    learning = 12
+                }
+            }
+        }
+        
+        allow = {
+            prestige = 50
+            wealth = 25
+        }
+        
+        effect = {
+            prestige = -50
+            wealth = -25
+            
+            hidden_tooltip = {
+                character_event = { id = ck2imp.5 }
+            }
+        }
+        
+        ai_will_do = {
+            factor = 0
+        }
+    }
+}
+
+# ============================================
+# 2. SYSTEME DE DONS
+# ============================================
+decisions = {
+    # Don à l'Église
+    make_donation_church = {
+        is_high_prio = no
+        
+        potential = {
+            ai = no
+            religion_group = christian
+        }
+        
+        allow = {
+            wealth = 20
+        }
+        
+        effect = {
+            hidden_tooltip = {
+                character_event = { id = ck2imp.10 }
+            }
+        }
+        
+        ai_will_do = {
+            factor = 0
+        }
+    }
+    
+    # Don à un vassal
+    make_donation_vassal = {
+        is_high_prio = no
+        
+        potential = {
+            ai = no
+            any_vassal = {
+                is_lowborn = no
+                wealth < 50
+            }
+        }
+        
+        allow = {
+            wealth = 10
+        }
+        
+        effect = {
+            hidden_tooltip = {
+                character_event = { id = ck2imp.15 }
+            }
+        }
+        
+        ai_will_do = {
+            factor = 0
+        }
+    }
+    
+    # Don au peuple (réduction de l'impopularité)
+    make_donation_people = {
+        is_high_prio = no
+        
+        potential = {
+            ai = no
+            any_demesne_province = {
+                has_province_modifier = high_tax
+            }
+        }
+        
+        allow = {
+            wealth = 30
+        }
+        
+        effect = {
+            hidden_tooltip = {
+                character_event = { id = ck2imp.20 }
+            }
+        }
+        
+        ai_will_do = {
+            factor = 0
+        }
+    }
+    
+    # Aumônes aux pauvres
+    give_alms = {
+        is_high_prio = no
+        
+        potential = {
+            ai = no
+            OR = {
+                trait = charitable
+                trait = kind
+                trait = zealous
+            }
+        }
+        
+        allow = {
+            wealth = 5
+        }
+        
+        effect = {
+            hidden_tooltip = {
+                character_event = { id = ck2imp.25 }
+            }
+        }
+        
+        ai_will_do = {
+            factor = 0
+        }
+    }
+}
+
+# ============================================
+# 3. CONSTRUCTION AUTOMATIQUE
+# ============================================
+decisions = {
+    # Activer la construction automatique
+    toggle_auto_build_on = {
+        is_high_prio = yes
+        
+        potential = {
+            ai = no
+            NOT = { has_character_flag = auto_build_enabled }
+        }
+        
+        allow = {
+            always = yes
+        }
+        
+        effect = {
+            set_character_flag = auto_build_enabled
+            hidden_tooltip = {
+                character_event = { id = ck2imp.30 }
+            }
+        }
+        
+        ai_will_do = {
+            factor = 0
+        }
+    }
+    
+    # Désactiver la construction automatique
+    toggle_auto_build_off = {
+        is_high_prio = yes
+        
+        potential = {
+            ai = no
+            has_character_flag = auto_build_enabled
+        }
+        
+        allow = {
+            always = yes
+        }
+        
+        effect = {
+            clr_character_flag = auto_build_enabled
+            hidden_tooltip = {
+                character_event = { id = ck2imp.31 }
+            }
+        }
+        
+        ai_will_do = {
+            factor = 0
+        }
+    }
+    
+    # Configurer la priorité de construction
+    set_build_priority_castle = {
+        is_high_prio = no
+        
+        potential = {
+            ai = no
+            has_character_flag = auto_build_enabled
+            NOT = { has_character_flag = build_priority_castle }
+        }
+        
+        allow = {
+            always = yes
+        }
+        
+        effect = {
+            clr_character_flag = build_priority_city
+            clr_character_flag = build_priority_temple
+            set_character_flag = build_priority_castle
+        }
+        
+        ai_will_do = {
+            factor = 0
+        }
+    }
+    
+    set_build_priority_city = {
+        is_high_prio = no
+        
+        potential = {
+            ai = no
+            has_character_flag = auto_build_enabled
+            NOT = { has_character_flag = build_priority_city }
+        }
+        
+        allow = {
+            always = yes
+        }
+        
+        effect = {
+            clr_character_flag = build_priority_castle
+            clr_character_flag = build_priority_temple
+            set_character_flag = build_priority_city
+        }
+        
+        ai_will_do = {
+            factor = 0
+        }
+    }
+    
+    set_build_priority_temple = {
+        is_high_prio = no
+        
+        potential = {
+            ai = no
+            has_character_flag = auto_build_enabled
+            NOT = { has_character_flag = build_priority_temple }
+        }
+        
+        allow = {
+            always = yes
+        }
+        
+        effect = {
+            clr_character_flag = build_priority_castle
+            clr_character_flag = build_priority_city
+            set_character_flag = build_priority_temple
+        }
+        
+        ai_will_do = {
+            factor = 0
+        }
+    }
+}
+
+# ============================================
+# 4. SYSTEME DE CRAFT/ARTISANAT
+# ============================================
+decisions = {
+    # Ouvrir l'atelier d'artisanat
+    open_craft_workshop = {
+        is_high_prio = yes
+        
+        potential = {
+            ai = no
+            age = 16
+            prisoner = no
+        }
+        
+        allow = {
+            wealth = 10
+        }
+        
+        effect = {
+            hidden_tooltip = {
+                character_event = { id = ck2imp.100 }
+            }
+        }
+        
+        ai_will_do = {
+            factor = 0
+        }
+    }
+    
+    # Forger une arme
+    craft_weapon = {
+        is_high_prio = no
+        
+        potential = {
+            ai = no
+            has_character_flag = craft_workshop_opened
+        }
+        
+        allow = {
+            wealth = 30
+            OR = {
+                martial = 10
+                trait = diligent
+                trait = patient
+            }
+        }
+        
+        effect = {
+            hidden_tooltip = {
+                character_event = { id = ck2imp.101 }
+            }
+        }
+        
+        ai_will_do = {
+            factor = 0
+        }
+    }
+    
+    # Créer un bijou
+    craft_jewelry = {
+        is_high_prio = no
+        
+        potential = {
+            ai = no
+            has_character_flag = craft_workshop_opened
+        }
+        
+        allow = {
+            wealth = 25
+            OR = {
+                stewardship = 10
+                trait = greedy
+                trait = attractive
+            }
+        }
+        
+        effect = {
+            hidden_tooltip = {
+                character_event = { id = ck2imp.102 }
+            }
+        }
+        
+        ai_will_do = {
+            factor = 0
+        }
+    }
+    
+    # Créer un livre/manuscrit
+    craft_book = {
+        is_high_prio = no
+        
+        potential = {
+            ai = no
+            has_character_flag = craft_workshop_opened
+        }
+        
+        allow = {
+            wealth = 40
+            OR = {
+                learning = 12
+                trait = erudite
+                trait = diligent
+            }
+        }
+        
+        effect = {
+            hidden_tooltip = {
+                character_event = { id = ck2imp.103 }
+            }
+        }
+        
+        ai_will_do = {
+            factor = 0
+        }
+    }
+    
+    # Créer une armure
+    craft_armor = {
+        is_high_prio = no
+        
+        potential = {
+            ai = no
+            has_character_flag = craft_workshop_opened
+        }
+        
+        allow = {
+            wealth = 50
+            OR = {
+                martial = 12
+                trait = brave
+                trait = strong
+            }
+        }
+        
+        effect = {
+            hidden_tooltip = {
+                character_event = { id = ck2imp.104 }
+            }
+        }
+        
+        ai_will_do = {
+            factor = 0
+        }
+    }
+    
+    # Fabriquer un sceptre/couronne
+    craft_regalia = {
+        is_high_prio = no
+        
+        potential = {
+            ai = no
+            has_character_flag = craft_workshop_opened
+            tier = KING
+        }
+        
+        allow = {
+            wealth = 100
+            prestige = 200
+        }
+        
+        effect = {
+            hidden_tooltip = {
+                character_event = { id = ck2imp.105 }
+            }
+        }
+        
+        ai_will_do = {
+            factor = 0
+        }
+    }
+}
+
+# ============================================
+# 5. DECISIONS DIVERSES DE QUALITE DE VIE
+# ============================================
+decisions = {
+    # Organiser un tournoi rapide (version simplifiée)
+    quick_tournament = {
+        is_high_prio = no
+        
+        potential = {
+            ai = no
+            is_feudal = yes
+            age = 16
+            prisoner = no
+        }
+        
+        allow = {
+            wealth = 50
+            prestige = 100
+        }
+        
+        effect = {
+            wealth = -50
+            prestige = 50
+            hidden_tooltip = {
+                character_event = { id = ck2imp.200 }
+            }
+        }
+        
+        ai_will_do = {
+            factor = 0
+        }
+    }
+    
+    # Recruter des mercenaires locaux
+    hire_local_mercenaries = {
+        is_high_prio = no
+        
+        potential = {
+            ai = no
+            is_at_war = yes
+        }
+        
+        allow = {
+            wealth = 30
+        }
+        
+        effect = {
+            hidden_tooltip = {
+                character_event = { id = ck2imp.201 }
+            }
+        }
+        
+        ai_will_do = {
+            factor = 0
+        }
+    }
+    
+    # Examiner les terres (découverte de ressources)
+    survey_lands = {
+        is_high_prio = no
+        
+        potential = {
+            ai = no
+            any_demesne_province = {
+                NOT = { has_province_modifier = surveyed_province }
+            }
+        }
+        
+        allow = {
+            wealth = 10
+            stewardship = 8
+        }
+        
+        effect = {
+            wealth = -10
+            hidden_tooltip = {
+                character_event = { id = ck2imp.202 }
+            }
+        }
+        
+        ai_will_do = {
+            factor = 0
+        }
+    }
+}

@@ -1,0 +1,273 @@
+# LLM Conversations - Decisions
+# Ce fichier contient les decisions pour parler avec les personnages via IA
+
+decisions = {
+    # Decision principale : Parler avec un personnage
+    llm_conversation_decision = {
+        is_high_prio = yes
+        
+        potential = {
+            # Uniquement pour les joueurs humains
+            ai = no
+            
+            # Verifier que le backend est actif (flag mis manuellement ou via event)
+            # has_global_flag = llm_backend_active
+        }
+        
+        allow = {
+            # Couts
+            prestige = 5
+            
+            # Conditions
+            prisoner = no
+            is_incapable = no
+        }
+        
+        effect = {
+            # Payer le cout
+            prestige = -5
+            
+            # Declencher la selection du personnage
+            hidden_tooltip = {
+                character_event = {
+                    id = llm_conv.1
+                }
+            }
+        }
+        
+        revoke_allowed = {
+            always = no
+        }
+        
+        ai_will_do = {
+            factor = 0
+        }
+    }
+    
+    # Decision rapide : Parler avec le conseiller
+    llm_talk_to_councillor = {
+        is_high_prio = yes
+        
+        potential = {
+            ai = no
+        }
+        
+        from_potential = {
+            is_councillor = yes
+        }
+        
+        allow = {
+            prestige = 5
+            FROM = { 
+                is_incapable = no
+                prisoner = no
+            }
+        }
+        
+        effect = {
+            prestige = -5
+            FROM = {
+                save_event_target_as = target_character
+            }
+            hidden_tooltip = {
+                character_event = {
+                    id = llm_conv.10
+                }
+            }
+        }
+        
+        ai_will_do = {
+            factor = 0
+        }
+    }
+    
+    # Decision : Parler avec son souverain
+    llm_talk_to_liege = {
+        is_high_prio = yes
+        
+        potential = {
+            ai = no
+            liege = {
+                NOT = { character = ROOT }
+            }
+        }
+        
+        allow = {
+            prestige = 5
+            liege = {
+                is_incapable = no
+                prisoner = no
+            }
+        }
+        
+        effect = {
+            prestige = -5
+            liege = {
+                save_event_target_as = target_character
+            }
+            hidden_tooltip = {
+                character_event = {
+                    id = llm_conv.10
+                }
+            }
+        }
+        
+        ai_will_do = {
+            factor = 0
+        }
+    }
+    
+    # Decision : Parler avec un vassal
+    llm_talk_to_vassal = {
+        is_high_prio = yes
+        
+        potential = {
+            ai = no
+            any_vassal = {
+                is_incapable = no
+            }
+        }
+        
+        from_potential = {
+            is_vassal = yes
+        }
+        
+        allow = {
+            prestige = 5
+            FROM = {
+                is_incapable = no
+                prisoner = no
+            }
+        }
+        
+        effect = {
+            prestige = -5
+            FROM = {
+                save_event_target_as = target_character
+            }
+            hidden_tooltip = {
+                character_event = {
+                    id = llm_conv.10
+                }
+            }
+        }
+        
+        ai_will_do = {
+            factor = 0
+        }
+    }
+    
+    # Decision : Parler avec son epoux
+    llm_talk_to_spouse = {
+        is_high_prio = yes
+        
+        potential = {
+            ai = no
+            is_married = yes
+        }
+        
+        allow = {
+            prestige = 5
+            spouse = {
+                is_incapable = no
+                prisoner = no
+            }
+        }
+        
+        effect = {
+            prestige = -5
+            spouse = {
+                save_event_target_as = target_character
+            }
+            hidden_tooltip = {
+                character_event = {
+                    id = llm_conv.10
+                }
+            }
+        }
+        
+        ai_will_do = {
+            factor = 0
+        }
+    }
+    
+    # Decision : Parler avec un ami
+    llm_talk_to_friend = {
+        is_high_prio = yes
+        
+        potential = {
+            ai = no
+            any_friend = {
+                is_incapable = no
+            }
+        }
+        
+        from_potential = {
+            is_friend = ROOT
+        }
+        
+        allow = {
+            prestige = 5
+            FROM = {
+                is_incapable = no
+                prisoner = no
+            }
+        }
+        
+        effect = {
+            prestige = -5
+            FROM = {
+                save_event_target_as = target_character
+            }
+            hidden_tooltip = {
+                character_event = {
+                    id = llm_conv.10
+                }
+            }
+        }
+        
+        ai_will_do = {
+            factor = 0
+        }
+    }
+    
+    # Decision : Parler avec un ennemi/rival
+    llm_talk_to_rival = {
+        is_high_prio = yes
+        
+        potential = {
+            ai = no
+            any_rival = {
+                is_incapable = no
+            }
+        }
+        
+        from_potential = {
+            is_rival = ROOT
+        }
+        
+        allow = {
+            prestige = 5
+            FROM = {
+                is_incapable = no
+                prisoner = no
+            }
+        }
+        
+        effect = {
+            prestige = -5
+            FROM = {
+                save_event_target_as = target_character
+            }
+            hidden_tooltip = {
+                character_event = {
+                    id = llm_conv.10
+                }
+            }
+        }
+        
+        ai_will_do = {
+            factor = 0
+        }
+    }
+}

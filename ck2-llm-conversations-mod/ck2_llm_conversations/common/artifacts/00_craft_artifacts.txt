@@ -1,0 +1,259 @@
+# ============================================
+# CK2 IMPROVEMENTS - ARTIFACTS DE CRAFT
+# Objets artisanaux créables par le joueur
+# ============================================
+
+# ============================================
+# ARMES
+# ============================================
+rusty_sword = {
+    slot = weapon
+    quality = 1
+    flags = {
+        combat_weapon
+        combat_weapon_nonpersonal
+    }
+    active = {
+        combat_rating = 2
+    }
+    desc = rusty_sword_desc
+    picture = "GFX_sword_rusty"
+}
+
+steel_sword = {
+    slot = weapon
+    quality = 2
+    flags = {
+        combat_weapon
+        combat_weapon_nonpersonal
+    }
+    active = {
+        martial = 1
+        combat_rating = 5
+    }
+    desc = steel_sword_desc
+    picture = "GFX_sword_steel"
+}
+
+fine_steel_sword = {
+    slot = weapon
+    quality = 3
+    flags = {
+        combat_weapon
+        combat_weapon_nonpersonal
+    }
+    active = {
+        martial = 2
+        combat_rating = 8
+        monthly_prestige = 0.1
+    }
+    desc = fine_steel_sword_desc
+    picture = "GFX_sword_fine_steel"
+}
+
+# ============================================
+# BIJOUX
+# ============================================
+copper_ring = {
+    slot = ring
+    quality = 1
+    flags = {
+        jewelry
+    }
+    active = {
+        diplomacy = 1
+    }
+    desc = copper_ring_desc
+    picture = "GFX_ring_copper"
+}
+
+silver_ring = {
+    slot = ring
+    quality = 2
+    flags = {
+        jewelry
+    }
+    active = {
+        diplomacy = 2
+        monthly_prestige = 0.1
+    }
+    desc = silver_ring_desc
+    picture = "GFX_ring_silver"
+}
+
+gold_ring = {
+    slot = ring
+    quality = 3
+    flags = {
+        jewelry
+    }
+    active = {
+        diplomacy = 3
+        monthly_prestige = 0.2
+    }
+    desc = gold_ring_desc
+    picture = "GFX_ring_gold"
+}
+
+# ============================================
+# LIVRES / MANUSCRITS
+# ============================================
+chronicle_book = {
+    slot = ceremonial_weapon
+    quality = 2
+    flags = {
+        book
+        can_be_looted
+    }
+    active = {
+        learning = 1
+        monthly_prestige = 0.1
+    }
+    desc = chronicle_book_desc
+    picture = "GFX_book_chronicle"
+}
+
+prayer_book = {
+    slot = ceremonial_weapon
+    quality = 2
+    flags = {
+        book
+        religious
+    }
+    active = {
+        learning = 1
+        monthly_piety = 0.2
+    }
+    desc = prayer_book_desc
+    picture = "GFX_book_prayer"
+}
+
+tactical_manual = {
+    slot = ceremonial_weapon
+    quality = 2
+    flags = {
+        book
+        can_be_looted
+    }
+    active = {
+        martial = 1
+        combat_rating = 3
+    }
+    desc = tactical_manual_desc
+    picture = "GFX_book_tactical"
+}
+
+poetry_collection = {
+    slot = ceremonial_weapon
+    quality = 2
+    flags = {
+        book
+    }
+    active = {
+        diplomacy = 1
+        monthly_prestige = 0.1
+    }
+    desc = poetry_collection_desc
+    picture = "GFX_book_poetry"
+}
+
+# ============================================
+# ARMURES
+# ============================================
+leather_armor = {
+    slot = armor
+    quality = 1
+    flags = {
+        armor
+        combat_weapon_nonpersonal
+    }
+    active = {
+        combat_rating = 2
+    }
+    desc = leather_armor_desc
+    picture = "GFX_armor_leather"
+}
+
+chain_armor = {
+    slot = armor
+    quality = 2
+    flags = {
+        armor
+        combat_weapon_nonpersonal
+    }
+    active = {
+        martial = 1
+        combat_rating = 5
+    }
+    desc = chain_armor_desc
+    picture = "GFX_armor_chain"
+}
+
+plate_armor = {
+    slot = armor
+    quality = 3
+    flags = {
+        armor
+        combat_weapon_nonpersonal
+    }
+    active = {
+        martial = 2
+        combat_rating = 8
+        health = 0.5
+    }
+    desc = plate_armor_desc
+    picture = "GFX_armor_plate"
+}
+
+# ============================================
+# REGALIA (COURONNES ET SCEPTRES)
+# ============================================
+simple_crown = {
+    slot = crown
+    quality = 2
+    flags = {
+        crown
+        armor
+        cannot_gift_to_ai
+    }
+    active = {
+        diplomacy = 1
+        monthly_prestige = 0.5
+    }
+    desc = simple_crown_desc
+    picture = "GFX_crown_simple"
+}
+
+ornate_crown = {
+    slot = crown
+    quality = 3
+    flags = {
+        crown
+        armor
+        cannot_gift_to_ai
+    }
+    active = {
+        diplomacy = 2
+        monthly_prestige = 1.0
+    }
+    desc = ornate_crown_desc
+    picture = "GFX_crown_ornate"
+}
+
+majestic_crown = {
+    slot = crown
+    quality = 4
+    flags = {
+        crown
+        armor
+        cannot_gift_to_ai
+    }
+    active = {
+        diplomacy = 3
+        martial = 1
+        monthly_prestige = 1.5
+        monthly_piety = 0.3
+    }
+    desc = majestic_crown_desc
+    picture = "GFX_crown_majestic"
+}

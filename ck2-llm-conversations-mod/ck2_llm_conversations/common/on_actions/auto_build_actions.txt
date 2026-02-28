@@ -1,0 +1,31 @@
+# ============================================
+# CK2 IMPROVEMENTS - ON ACTIONS
+# Actions automatiques pour le mod
+# ============================================
+
+# ============================================
+# CONSTRUCTION AUTOMATIQUE - PULSE MENSUEL
+# ============================================
+on_monthly_pulse = {
+    events = {
+        ck2imp.40
+    }
+    
+    random_events = {
+        100 = ck2imp.40
+    }
+}
+
+# ============================================
+# DEMARRAGE - INITIALISATION
+# ============================================
+on_startup = {
+    events = {
+        # Pas d'event de démarrage spécifique pour l'instant
+    }
+}
+
+# ============================================
+# ANOBLISSEMENT - EFFETS
+# ============================================
+# Ce fichier peut être étendu pour d'autres on_actions

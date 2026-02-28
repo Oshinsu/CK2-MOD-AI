@@ -1,0 +1,1091 @@
+# ============================================
+# CK2 IMPROVEMENTS - EVENTS
+# Événements pour les améliorations de qualité de vie
+# ============================================
+
+namespace = ck2imp
+
+# ============================================
+# 1. ANOBLISSEMENT - SELECTION DU ROTURIER
+# ============================================
+character_event = {
+    id = ck2imp.1
+    desc = ck2imp_1_desc
+    picture = GFX_evt_coronation
+    border = GFX_event_normal_frame_religion
+    
+    is_triggered_only = yes
+    
+    option = {
+        name = ck2imp_1_opt_select
+        trigger = {
+            any_courtier = {
+                is_lowborn = yes
+                is_adult = yes
+                is_married = no
+                is_female = no
+                prisoner = no
+            }
+        }
+        any_courtier = {
+            limit = {
+                is_lowborn = yes
+                is_adult = yes
+                is_married = no
+                is_female = no
+                prisoner = no
+            }
+            save_event_target_as = commoner_to_ennoble
+        }
+        character_event = { id = ck2imp.2 }
+    }
+    
+    option = {
+        name = EVTOPT_CANCEL
+        prestige = 100
+        wealth = 50
+    }
+}
+
+# Anoblissement - Création de la famille
+character_event = {
+    id = ck2imp.2
+    desc = ck2imp_2_desc
+    picture = GFX_evt_courtier
+    border = GFX_event_normal_frame_diplomacy
+    
+    is_triggered_only = yes
+    
+    immediate = {
+        # Créer des noms de famille aléatoires basés sur la culture
+        if = {
+            limit = { culture = norman }
+            random_list = {
+                10 = { set_global_flag = family_name_fitz }
+                10 = { set_global_flag = family_name_de }
+                10 = { set_global_flag = family_name_ville }
+                10 = { set_global_flag = family_name_mont }
+            }
+        }
+        if = {
+            limit = { culture_group = germanic }
+            random_list = {
+                10 = { set_global_flag = family_name_von }
+                10 = { set_global_flag = family_name_zu }
+                10 = { set_global_flag = family_name_der }
+                10 = { set_global_flag = family_name_van }
+            }
+        }
+        if = {
+            limit = { culture_group = latin }
+            random_list = {
+                10 = { set_global_flag = family_name_de_los }
+                10 = { set_global_flag = family_name_del }
+                10 = { set_global_flag = family_name_di }
+                10 = { set_global_flag = family_name_da }
+            }
+        }
+        if = {
+            limit = { 
+                NOT = { 
+                    OR = {
+                        culture = norman
+                        culture_group = germanic
+                        culture_group = latin
+                    }
+                }
+            }
+            random_list = {
+                10 = { set_global_flag = family_name_son }
+                10 = { set_global_flag = family_name_berg }
+                10 = { set_global_flag = family_name_stone }
+                10 = { set_global_flag = family_name_wood }
+                10 = { set_global_flag = family_name_hall }
+                10 = { set_global_flag = family_name_field }
+            }
+        }
+    }
+    
+    option = {
+        name = ck2imp_2_opt_grant_barony
+        # Anoblir comme baron
+        event_target:commoner_to_ennoble = {
+            give_minor_title = title_barony
+            set_government_type = feudal_government
+            
+            # Créer un trait de dynastie
+            add_trait = ennobled
+            
+            # Opinion positive envers l'anoblisseur
+            opinion = {
+                modifier = opinion_grateful
+                who = ROOT
+                months = 120
+            }
+            
+            # Donner un titre de baronnie vide si disponible
+            hidden_tooltip = {
+                random_realm_province = {
+                    limit = {
+                        is_capital = no
+                        tier = BARON
+                        owner = {
+                            character = ROOT
+                        }
+                    }
+                    usurp_title = PREV
+                }
+            }
+        }
+        
+        # Message à la cour
+        any_courtier = {
+            limit = {
+                NOT = { character = event_target:commoner_to_ennoble }
+            }
+            opinion = {
+                modifier = opinion_impressed
+                who = ROOT
+                months = 12
+            }
+        }
+    }
+    
+    option = {
+        name = ck2imp_2_opt_grant_honorary
+        # Titre honorifique seulement
+        event_target:commoner_to_ennoble = {
+            give_minor_title = title_court_baron
+            add_trait = ennobled
+            
+            opinion = {
+                modifier = opinion_grateful
+                who = ROOT
+                months = 60
+            }
+        }
+    }
+    
+    after = {
+        # Nettoyer les flags
+        clr_global_flag = family_name_fitz
+        clr_global_flag = family_name_de
+        clr_global_flag = family_name_ville
+        clr_global_flag = family_name_mont
+        clr_global_flag = family_name_von
+        clr_global_flag = family_name_zu
+        clr_global_flag = family_name_der
+        clr_global_flag = family_name_van
+        clr_global_flag = family_name_de_los
+        clr_global_flag = family_name_del
+        clr_global_flag = family_name_di
+        clr_global_flag = family_name_da
+        clr_global_flag = family_name_son
+        clr_global_flag = family_name_berg
+        clr_global_flag = family_name_stone
+        clr_global_flag = family_name_wood
+        clr_global_flag = family_name_hall
+        clr_global_flag = family_name_field
+    }
+}
+
+# Promouvoir un roturier au conseil
+character_event = {
+    id = ck2imp.5
+    desc = ck2imp_5_desc
+    picture = GFX_evt_council
+    border = GFX_event_normal_frame_economy
+    
+    is_triggered_only = yes
+    
+    option = {
+        name = ck2imp_5_opt_chancellor
+        trigger = {
+            any_courtier = {
+                is_lowborn = yes
+                is_adult = yes
+                prisoner = no
+                diplomacy = 12
+            }
+        }
+        any_courtier = {
+            limit = {
+                is_lowborn = yes
+                is_adult = yes
+                prisoner = no
+                diplomacy = 12
+            }
+            save_event_target_as = new_councillor
+        }
+        character_event = { id = ck2imp.6 }
+    }
+    
+    option = {
+        name = ck2imp_5_opt_marshal
+        trigger = {
+            any_courtier = {
+                is_lowborn = yes
+                is_adult = yes
+                prisoner = no
+                martial = 12
+            }
+        }
+        any_courtier = {
+            limit = {
+                is_lowborn = yes
+                is_adult = yes
+                prisoner = no
+                martial = 12
+            }
+            save_event_target_as = new_councillor
+        }
+        character_event = { id = ck2imp.6 }
+    }
+    
+    option = {
+        name = ck2imp_5_opt_steward
+        trigger = {
+            any_courtier = {
+                is_lowborn = yes
+                is_adult = yes
+                prisoner = no
+                stewardship = 12
+            }
+        }
+        any_courtier = {
+            limit = {
+                is_lowborn = yes
+                is_adult = yes
+                prisoner = no
+                stewardship = 12
+            }
+            save_event_target_as = new_councillor
+        }
+        character_event = { id = ck2imp.6 }
+    }
+    
+    option = {
+        name = ck2imp_5_opt_spymaster
+        trigger = {
+            any_courtier = {
+                is_lowborn = yes
+                is_adult = yes
+                prisoner = no
+                intrigue = 12
+            }
+        }
+        any_courtier = {
+            limit = {
+                is_lowborn = yes
+                is_adult = yes
+                prisoner = no
+                intrigue = 12
+            }
+            save_event_target_as = new_councillor
+        }
+        character_event = { id = ck2imp.6 }
+    }
+    
+    option = {
+        name = ck2imp_5_opt_chaplain
+        trigger = {
+            any_courtier = {
+                is_lowborn = yes
+                is_adult = yes
+                prisoner = no
+                learning = 12
+            }
+        }
+        any_courtier = {
+            limit = {
+                is_lowborn = yes
+                is_adult = yes
+                prisoner = no
+                learning = 12
+            }
+            save_event_target_as = new_councillor
+        }
+        character_event = { id = ck2imp.6 }
+    }
+    
+    option = {
+        name = EVTOPT_CANCEL
+        prestige = 50
+        wealth = 25
+    }
+}
+
+# Confirmation de la promotion au conseil
+character_event = {
+    id = ck2imp.6
+    desc = ck2imp_6_desc
+    picture = GFX_evt_council
+    border = GFX_event_normal_frame_diplomacy
+    
+    is_triggered_only = yes
+    
+    option = {
+        name = ck2imp_6_opt_confirm
+        event_target:new_councillor = {
+            add_trait = ennobled
+            
+            # Le rendre noble
+            set_government_type = feudal_government
+            
+            opinion = {
+                modifier = opinion_very_grateful
+                who = ROOT
+                months = 240
+            }
+        }
+        
+        # Message
+        any_courtier = {
+            opinion = {
+                modifier = opinion_impressed
+                who = ROOT
+                months = 6
+            }
+        }
+    }
+}
+
+# ============================================
+# 2. SYSTEME DE DONS - MONTANTS
+# ============================================
+character_event = {
+    id = ck2imp.10
+    desc = ck2imp_10_desc
+    picture = GFX_evt_golden_cross
+    border = GFX_event_normal_frame_religion
+    
+    is_triggered_only = yes
+    
+    option = {
+        name = ck2imp_10_opt_small  # 20 pièces d'or
+        trigger = { wealth = 20 }
+        wealth = -20
+        piety = 25
+        add_trait = charitable
+        hidden_tooltip = {
+            any_demesne_province = {
+                add_province_modifier = {
+                    name = donated_to_church
+                    duration = 365
+                }
+            }
+        }
+    }
+    
+    option = {
+        name = ck2imp_10_opt_medium  # 50 pièces d'or
+        trigger = { wealth = 50 }
+        wealth = -50
+        piety = 50
+        prestige = 10
+        add_trait = charitable
+        hidden_tooltip = {
+            any_demesne_province = {
+                add_province_modifier = {
+                    name = generous_donation
+                    duration = 730
+                }
+            }
+        }
+    }
+    
+    option = {
+        name = ck2imp_10_opt_large  # 100 pièces d'or
+        trigger = { wealth = 100 }
+        wealth = -100
+        piety = 100
+        prestige = 25
+        add_trait = charitable
+        hidden_tooltip = {
+            any_demesne_province = {
+                add_province_modifier = {
+                    name = major_donation
+                    duration = 1095
+                }
+            }
+        }
+        random_list = {
+            50 = { }
+            50 = {
+                religion_head = {
+                    opinion = {
+                        modifier = opinion_generous
+                        who = ROOT
+                        months = 60
+                    }
+                }
+            }
+        }
+    }
+    
+    option = {
+        name = EVTOPT_CANCEL
+    }
+}
+
+# Don à un vassal
+character_event = {
+    id = ck2imp.15
+    desc = ck2imp_15_desc
+    picture = GFX_evt_gift
+    border = GFX_event_normal_frame_diplomacy
+    
+    is_triggered_only = yes
+    
+    option = {
+        name = ck2imp_15_opt_small  # 10 pièces
+        trigger = { wealth = 10 }
+        wealth = -10
+        random_vassal = {
+            limit = { wealth < 50 }
+            wealth = 10
+            opinion = {
+                modifier = opinion_generous
+                who = ROOT
+                months = 24
+            }
+        }
+    }
+    
+    option = {
+        name = ck2imp_15_opt_medium  # 25 pièces
+        trigger = { wealth = 25 }
+        wealth = -25
+        random_vassal = {
+            limit = { wealth < 50 }
+            wealth = 25
+            opinion = {
+                modifier = opinion_generous
+                who = ROOT
+                months = 48
+            }
+        }
+    }
+    
+    option = {
+        name = ck2imp_15_opt_large  # 50 pièces
+        trigger = { wealth = 50 }
+        wealth = -50
+        random_vassal = {
+            limit = { wealth < 50 }
+            wealth = 50
+            opinion = {
+                modifier = opinion_very_generous
+                who = ROOT
+                months = 60
+            }
+        }
+    }
+    
+    option = {
+        name = EVTOPT_CANCEL
+    }
+}
+
+# Don au peuple
+character_event = {
+    id = ck2imp.20
+    desc = ck2imp_20_desc
+    picture = GFX_evt_feast
+    border = GFX_event_normal_frame_economy
+    
+    is_triggered_only = yes
+    
+    option = {
+        name = ck2imp_20_opt_small  # 30 pièces
+        trigger = { wealth = 30 }
+        wealth = -30
+        prestige = 10
+        any_demesne_province = {
+            limit = { has_province_modifier = high_tax }
+            remove_province_modifier = high_tax
+            add_province_modifier = {
+                name = popular_relief
+                duration = 365
+            }
+        }
+    }
+    
+    option = {
+        name = ck2imp_20_opt_large  # 75 pièces
+        trigger = { wealth = 75 }
+        wealth = -75
+        prestige = 25
+        any_demesne_province = {
+            limit = { has_province_modifier = high_tax }
+            remove_province_modifier = high_tax
+            add_province_modifier = {
+                name = popular_festival
+                duration = 730
+            }
+        }
+    }
+    
+    option = {
+        name = EVTOPT_CANCEL
+    }
+}
+
+# Aumônes aux pauvres
+character_event = {
+    id = ck2imp.25
+    desc = ck2imp_25_desc
+    picture = GFX_evt_charity
+    border = GFX_event_normal_frame_religion
+    
+    is_triggered_only = yes
+    
+    option = {
+        name = ck2imp_25_opt_give
+        trigger = { wealth = 5 }
+        wealth = -5
+        piety = 5
+        prestige = 2
+        random_list = {
+            70 = { }
+            30 = {
+                piety = 10
+                add_trait = kind
+            }
+        }
+    }
+    
+    option = {
+        name = EVTOPT_CANCEL
+    }
+}
+
+# ============================================
+# 3. CONSTRUCTION AUTOMATIQUE - ACTIVATION/DESACTIVATION
+# ============================================
+character_event = {
+    id = ck2imp.30
+    desc = ck2imp_30_desc
+    picture = GFX_evt_construction
+    border = GFX_event_normal_frame_economy
+    
+    is_triggered_only = yes
+    
+    option = {
+        name = ck2imp_30_opt_ok
+        tooltip = {
+            text = ck2imp_30_tooltip
+        }
+    }
+}
+
+character_event = {
+    id = ck2imp.31
+    desc = ck2imp_31_desc
+    picture = GFX_evt_construction
+    border = GFX_event_normal_frame_economy
+    
+    is_triggered_only = yes
+    
+    option = {
+        name = ck2imp_31_opt_ok
+    }
+}
+
+# ============================================
+# 4. CONSTRUCTION AUTOMATIQUE - PULSE MENSUEL
+# ============================================
+character_event = {
+    id = ck2imp.40
+    hide_window = yes
+    
+    is_triggered_only = yes
+    
+    immediate = {
+        # Vérifier si la construction automatique est activée
+        if = {
+            limit = { has_character_flag = auto_build_enabled }
+            
+            # Vérifier si on a assez d'argent
+            if = {
+                limit = { wealth > 100 }
+                
+                # Priorité Château
+                if = {
+                    limit = { has_character_flag = build_priority_castle }
+                    any_demesne_province = {
+                        limit = {
+                            has_building = ca_keep_1
+                            NOT = { has_building = ca_keep_2 }
+                            owner = { wealth > 150 }
+                        }
+                        owner = { wealth = -150 }
+                        add_building = ca_keep_2
+                    }
+                }
+                
+                # Priorité Cité
+                if = {
+                    limit = { has_character_flag = build_priority_city }
+                    any_demesne_province = {
+                        limit = {
+                            has_building = ct_marketplace_1
+                            NOT = { has_building = ct_marketplace_2 }
+                            owner = { wealth > 120 }
+                        }
+                        owner = { wealth = -120 }
+                        add_building = ct_marketplace_2
+                    }
+                }
+                
+                # Priorité Temple
+                if = {
+                    limit = { has_character_flag = build_priority_temple }
+                    any_demesne_province = {
+                        limit = {
+                            has_building = tp_monastery_1
+                            NOT = { has_building = tp_monastery_2 }
+                            owner = { wealth > 100 }
+                        }
+                        owner = { wealth = -100 }
+                        add_building = tp_monastery_2
+                    }
+                }
+                
+                # Si pas de priorité définie, défaut = château
+                if = {
+                    limit = {
+                        NOT = { has_character_flag = build_priority_castle }
+                        NOT = { has_character_flag = build_priority_city }
+                        NOT = { has_character_flag = build_priority_temple }
+                    }
+                    any_demesne_province = {
+                        limit = {
+                            has_building = ca_keep_1
+                            NOT = { has_building = ca_keep_2 }
+                            owner = { wealth > 150 }
+                        }
+                        owner = { wealth = -150 }
+                        add_building = ca_keep_2
+                    }
+                }
+            }
+        }
+    }
+}
+
+# ============================================
+# 5. CRAFT / ARTISANAT
+# ============================================
+character_event = {
+    id = ck2imp.100
+    desc = ck2imp_100_desc
+    picture = GFX_evt_market
+    border = GFX_event_normal_frame_economy
+    
+    is_triggered_only = yes
+    
+    immediate = {
+        set_character_flag = craft_workshop_opened
+    }
+    
+    option = {
+        name = ck2imp_100_opt_ok
+        wealth = -10
+    }
+}
+
+# Forger une arme
+character_event = {
+    id = ck2imp.101
+    desc = ck2imp_101_desc
+    picture = GFX_evt_sword
+    border = GFX_event_normal_frame_military
+    
+    is_triggered_only = yes
+    
+    immediate = {
+        wealth = -30
+        
+        # Déterminer la qualité de l'arme
+        random_list = {
+            30 = { set_character_flag = craft_quality_poor }
+            50 = { set_character_flag = craft_quality_normal }
+            20 = { set_character_flag = craft_quality_fine }
+        }
+    }
+    
+    option = {
+        name = ck2imp_101_opt_result
+        
+        if = {
+            limit = { has_character_flag = craft_quality_poor }
+            add_artifact = rusty_sword
+            clr_character_flag = craft_quality_poor
+        }
+        if = {
+            limit = { has_character_flag = craft_quality_normal }
+            add_artifact = steel_sword
+            clr_character_flag = craft_quality_normal
+        }
+        if = {
+            limit = { has_character_flag = craft_quality_fine }
+            add_artifact = fine_steel_sword
+            clr_character_flag = craft_quality_fine
+        }
+        
+        prestige = 5
+    }
+}
+
+# Créer un bijou
+character_event = {
+    id = ck2imp.102
+    desc = ck2imp_102_desc
+    picture = GFX_evt_jewelry
+    border = GFX_event_normal_frame_economy
+    
+    is_triggered_only = yes
+    
+    immediate = {
+        wealth = -25
+        
+        random_list = {
+            30 = { set_character_flag = craft_quality_poor }
+            50 = { set_character_flag = craft_quality_normal }
+            20 = { set_character_flag = craft_quality_fine }
+        }
+    }
+    
+    option = {
+        name = ck2imp_102_opt_result
+        
+        if = {
+            limit = { has_character_flag = craft_quality_poor }
+            add_artifact = copper_ring
+            clr_character_flag = craft_quality_poor
+        }
+        if = {
+            limit = { has_character_flag = craft_quality_normal }
+            add_artifact = silver_ring
+            clr_character_flag = craft_quality_normal
+        }
+        if = {
+            limit = { has_character_flag = craft_quality_fine }
+            add_artifact = gold_ring
+            clr_character_flag = craft_quality_fine
+        }
+        
+        prestige = 3
+    }
+}
+
+# Créer un livre/manuscrit
+character_event = {
+    id = ck2imp.103
+    desc = ck2imp_103_desc
+    picture = GFX_evt_scroll
+    border = GFX_event_normal_frame_religion
+    
+    is_triggered_only = yes
+    
+    immediate = {
+        wealth = -40
+        
+        random_list = {
+            25 = { set_character_flag = book_type_history }
+            25 = { set_character_flag = book_type_religion }
+            25 = { set_character_flag = book_type_strategy }
+            25 = { set_character_flag = book_type_poetry }
+        }
+    }
+    
+    option = {
+        name = ck2imp_103_opt_result
+        
+        if = {
+            limit = { has_character_flag = book_type_history }
+            add_artifact = chronicle_book
+            clr_character_flag = book_type_history
+        }
+        if = {
+            limit = { has_character_flag = book_type_religion }
+            add_artifact = prayer_book
+            clr_character_flag = book_type_religion
+        }
+        if = {
+            limit = { has_character_flag = book_type_strategy }
+            add_artifact = tactical_manual
+            clr_character_flag = book_type_strategy
+        }
+        if = {
+            limit = { has_character_flag = book_type_poetry }
+            add_artifact = poetry_collection
+            clr_character_flag = book_type_poetry
+        }
+        
+        learning = 1
+        prestige = 8
+    }
+}
+
+# Créer une armure
+character_event = {
+    id = ck2imp.104
+    desc = ck2imp_104_desc
+    picture = GFX_evt_helmet
+    border = GFX_event_normal_frame_military
+    
+    is_triggered_only = yes
+    
+    immediate = {
+        wealth = -50
+        
+        random_list = {
+            30 = { set_character_flag = craft_quality_poor }
+            50 = { set_character_flag = craft_quality_normal }
+            20 = { set_character_flag = craft_quality_fine }
+        }
+    }
+    
+    option = {
+        name = ck2imp_104_opt_result
+        
+        if = {
+            limit = { has_character_flag = craft_quality_poor }
+            add_artifact = leather_armor
+            clr_character_flag = craft_quality_poor
+        }
+        if = {
+            limit = { has_character_flag = craft_quality_normal }
+            add_artifact = chain_armor
+            clr_character_flag = craft_quality_normal
+        }
+        if = {
+            limit = { has_character_flag = craft_quality_fine }
+            add_artifact = plate_armor
+            clr_character_flag = craft_quality_fine
+        }
+        
+        martial = 1
+        prestige = 10
+    }
+}
+
+# Fabriquer un sceptre/couronne (roi uniquement)
+character_event = {
+    id = ck2imp.105
+    desc = ck2imp_105_desc
+    picture = GFX_evt_crown
+    border = GFX_event_normal_frame_religion
+    
+    is_triggered_only = yes
+    
+    immediate = {
+        wealth = -100
+        prestige = -200
+        
+        random_list = {
+            20 = { set_character_flag = craft_quality_poor }
+            50 = { set_character_flag = craft_quality_normal }
+            30 = { set_character_flag = craft_quality_fine }
+        }
+    }
+    
+    option = {
+        name = ck2imp_105_opt_result
+        
+        if = {
+            limit = { has_character_flag = craft_quality_poor }
+            add_artifact = simple_crown
+            clr_character_flag = craft_quality_poor
+        }
+        if = {
+            limit = { has_character_flag = craft_quality_normal }
+            add_artifact = ornate_crown
+            clr_character_flag = craft_quality_normal
+        }
+        if = {
+            limit = { has_character_flag = craft_quality_fine }
+            add_artifact = majestic_crown
+            clr_character_flag = craft_quality_fine
+        }
+        
+        prestige = 100
+        piety = 20
+    }
+}
+
+# ============================================
+# 6. EVENEMENTS DIVERS
+# ============================================
+# Tournoi rapide
+character_event = {
+    id = ck2imp.200
+    desc = ck2imp_200_desc
+    picture = GFX_evt_tournament
+    border = GFX_event_normal_frame_military
+    
+    is_triggered_only = yes
+    
+    immediate = {
+        # Effets aléatoires du tournoi
+        random_list = {
+            30 = {
+                # Victoire
+                set_character_flag = tournament_victory
+            }
+            40 = {
+                # Performance moyenne
+                set_character_flag = tournament_average
+            }
+            30 = {
+                # Blessure
+                set_character_flag = tournament_injury
+            }
+        }
+    }
+    
+    option = {
+        name = ck2imp_200_opt_result
+        
+        if = {
+            limit = { has_character_flag = tournament_victory }
+            prestige = 50
+            martial = 1
+            clr_character_flag = tournament_victory
+        }
+        if = {
+            limit = { has_character_flag = tournament_average }
+            prestige = 20
+            clr_character_flag = tournament_average
+        }
+        if = {
+            limit = { has_character_flag = tournament_injury }
+            add_trait = wounded
+            prestige = 10
+            clr_character_flag = tournament_injury
+        }
+        
+        # Tous les participants gagnent
+        any_courtier = {
+            opinion = {
+                modifier = opinion_impressed
+                who = ROOT
+                months = 12
+            }
+        }
+    }
+}
+
+# Recruter des mercenaires locaux
+character_event = {
+    id = ck2imp.201
+    desc = ck2imp_201_desc
+    picture = GFX_evt_mercenaries
+    border = GFX_event_normal_frame_military
+    
+    is_triggered_only = yes
+    
+    immediate = {
+        wealth = -30
+    }
+    
+    option = {
+        name = ck2imp_201_opt_recruit
+        
+        # Ajouter des levées temporaires
+        random_list = {
+            50 = {
+                any_demesne_province = {
+                    add_province_modifier = {
+                        name = local_mercenaries
+                        duration = 365
+                    }
+                }
+            }
+            50 = {
+                any_demesne_province = {
+                    add_province_modifier = {
+                        name = local_militia
+                        duration = 730
+                    }
+                }
+            }
+        }
+        
+        prestige = 5
+    }
+}
+
+# Examiner les terres
+character_event = {
+    id = ck2imp.202
+    desc = ck2imp_202_desc
+    picture = GFX_evt_survey
+    border = GFX_event_normal_frame_economy
+    
+    is_triggered_only = yes
+    
+    immediate = {
+        random_demesne_province = {
+            limit = {
+                NOT = { has_province_modifier = surveyed_province }
+            }
+            set_province_flag = surveyed_target
+        }
+    }
+    
+    option = {
+        name = ck2imp_202_opt_result
+        
+        random_list = {
+            20 = {
+                # Découverte de ressources
+                any_demesne_province = {
+                    limit = { has_province_flag = surveyed_target }
+                    add_province_modifier = {
+                        name = resource_discovered
+                        duration = -1  # Permanent
+                    }
+                    clr_province_flag = surveyed_target
+                    add_province_modifier = {
+                        name = surveyed_province
+                        duration = -1
+                    }
+                }
+                tooltip = {
+                    text = ck2imp_202_tooltip_resources
+                }
+            }
+            30 = {
+                # Terrain propice
+                any_demesne_province = {
+                    limit = { has_province_flag = surveyed_target }
+                    add_province_modifier = {
+                        name = fertile_land
+                        duration = 1825
+                    }
+                    clr_province_flag = surveyed_target
+                    add_province_modifier = {
+                        name = surveyed_province
+                        duration = -1
+                    }
+                }
+            }
+            50 = {
+                # Rien de spécial
+                any_demesne_province = {
+                    limit = { has_province_flag = surveyed_target }
+                    clr_province_flag = surveyed_target
+                    add_province_modifier = {
+                        name = surveyed_province
+                        duration = -1
+                    }
+                }
+            }
+        }
+        
+        stewardship = 1
+    }
+}

@@ -1,0 +1,41 @@
+#CODE;ENGLISH;FRENCH;GERMAN;;SPANISH;;;;;;;;;x
+llm_conversation_decision;Converse with Someone;Converser avec quelqu'un;Mit jemandem sprechen;;Conversar con alguien;;;;;;;;;x
+llm_conversation_decision_desc;Start a conversation with another character using AI;Commencer une conversation avec un autre personnage utilisant l'IA;Beginnen Sie ein Gespräch mit einem anderen Charakter mit KI;;Iniciar una conversación con otro personaje usando IA;;;;;;;;;x
+llm_talk_to_councillor;Talk to Councilor;Parler au conseiller;Mit Berater sprechen;;Hablar con el consejero;;;;;;;;;x
+llm_talk_to_liege;Talk to Liege;Parler au suzerain;Mit Lehnsherr sprechen;;Hablar con el señor feudal;;;;;;;;;x
+llm_talk_to_vassal;Talk to Vassal;Parler au vassal;Mit Vasall sprechen;;Hablar con el vasallo;;;;;;;;;x
+llm_talk_to_spouse;Talk to Spouse;Parler à l'époux;Mit Ehepartner sprechen;;Hablar con el cónyuge;;;;;;;;;x
+llm_talk_to_friend;Talk to Friend;Parler à l'ami;Mit Freund sprechen;;Hablar con el amigo;;;;;;;;;x
+llm_talk_to_rival;Talk to Rival;Parler au rival;Mit Rivalen sprechen;;Hablar con el rival;;;;;;;;;x
+
+llm_conv_1_desc;Who would you like to speak with? Choose someone from your court or realm.;Avec qui souhaitez-vous parler ? Choisissez quelqu'un de votre cour ou de votre royaume.;Mit wem möchten Sie sprechen? Wählen Sie jemanden aus Ihrem Hof oder Reich.;;¿Con quién te gustaría hablar? Elige a alguien de tu corte o reino.;;;;;;;;;x
+llm_conv_1_opt_a;Speak with a Vassal;Parler à un vassal;Mit Vasall sprechen;;Hablar con un vasallo;;;;;;;;;x
+llm_conv_1_opt_b;Speak with a Councilor;Parler à un conseiller;Mit Berater sprechen;;Hablar con un consejero;;;;;;;;;x
+llm_conv_1_opt_c;Speak with my Liege;Parler à mon suzerain;Mit meinem Lehnsherr sprechen;;Hablar con mi señor;;;;;;;;;x
+llm_conv_1_opt_d;Speak with my Spouse;Parler à mon époux;Mit meinem Ehepartner sprechen;;Hablar con mi cónyuge;;;;;;;;;x
+llm_conv_1_opt_e;Speak with a Friend;Parler à un ami;Mit einem Freund sprechen;;Hablar con un amigo;;;;;;;;;x
+llm_conv_1_opt_f;Speak with a Rival;Parler à un rival;Mit einem Rivalen sprechen;;Hablar con un rival;;;;;;;;;x
+
+llm_conv_20_desc;What topic would you like to discuss with [target_character.GetTitledFirstName]?;De quel sujet souhaitez-vous discuter avec [target_character.GetTitledFirstName] ?;Welches Thema möchten Sie mit [target_character.GetTitledFirstName] besprechen?;;¿De qué tema te gustaría hablar con [target_character.GetTitledFirstName]?;;;;;;;;;x
+llm_conv_20_opt_a;Exchange Pleasantries;Échanger des politesses;Höflichkeiten austauschen;;Intercambiar cortesías;;;;;;;;;x
+llm_conv_20_opt_b;Ask for Political Advice;Demander un conseil politique;Um politischen Rat bitten;;Pedir consejo político;;;;;;;;;x
+llm_conv_20_opt_c;Discuss Family Matters;Discuter de questions familiales;Über Familienangelegenheiten sprechen;;Discutir asuntos familiares;;;;;;;;;x
+llm_conv_20_opt_d;Discuss Intrigue;Discuter d'intrigues;Über Intrigen sprechen;;Discutir intrigas;;;;;;;;;x
+llm_conv_20_opt_e;Issue a Threat;Menacer;Drohen;;Emitir una amenaza;;;;;;;;;x
+llm_conv_20_opt_f;Discuss Religious Matters;Discuter de questions religieuses;Über religiöse Angelegenheiten sprechen;;Discutir asuntos religiosos;;;;;;;;;x
+llm_conv_20_opt_g;Flirt or Seduce;Flirter ou séduire;Flirten oder verführen;;Coquetear o seducir;;;;;;;;;x
+
+llm_conv_30_desc;[target_character.GetTitledFirstName] responds to your words...;[target_character.GetTitledFirstName] répond à vos paroles...;[target_character.GetTitledFirstName] antwortet auf Ihre Worte...;;[target_character.GetTitledFirstName] responde a tus palabras...;;;;;;;;;x
+llm_conv_30_opt_continue;Continue the conversation;Continuer la conversation;Das Gespräch fortsetzen;;Continuar la conversación;;;;;;;;;x
+llm_conv_30_opt_end;End the conversation;Terminer la conversation;Das Gespräch beenden;;Terminar la conversación;;;;;;;;;x
+
+llm_conv_100_desc;Debug: Activate or deactivate the LLM backend connection;Debug : Activer ou désactiver la connexion au backend LLM;Debug: LLM-Backend-Verbindung aktivieren oder deaktivieren;;Debug: Activar o desactivar la conexión al backend LLM;;;;;;;;;x
+llm_conv_100_opt_yes;Activate Backend;Activer le backend;Backend aktivieren;;Activar backend;;;;;;;;;x
+llm_conv_100_opt_no;Deactivate Backend;Désactiver le backend;Backend deaktivieren;;Desactivar backend;;;;;;;;;x
+
+opinion_pleased;Pleased;Satisfait;Zufrieden;;Satisfecho;;;;;;;;;x
+opinion_pleased_desc;This character enjoyed your conversation;Ce personnage a apprécié votre conversation;Dieser Charakter genoss Ihr Gespräch;;Este personaje disfrutó tu conversación;;;;;;;;;x
+opinion_disappointed;Disappointed;Déçu;Enttäuscht;;Decepcionado;;;;;;;;;x
+opinion_disappointed_desc;This character was displeased with your words;Ce personnage n'a pas apprécié vos paroles;Dieser Charakter war unzufrieden mit Ihren Worten;;Este personaje no disfrutó tus palabras;;;;;;;;;x
+
+EVTOPT_CANCEL;Cancel;Annuler;Abbrechen;;Cancelar;;;;;;;;;x

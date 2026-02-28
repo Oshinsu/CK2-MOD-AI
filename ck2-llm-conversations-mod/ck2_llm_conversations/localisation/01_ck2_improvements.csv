@@ -1,0 +1,255 @@
+#CODE;ENGLISH;FRENCH;GERMAN;;SPANISH;;;;;;;;;x
+# ============================================
+# DECISIONS
+# ============================================
+ennoble_commoner;Ennoble a Commoner;Anoblir un roturier;Einen Bürger adeln;;Ennoblecer a un plebeyo;;;;;;;;;x
+ennoble_commoner_desc;Elevate a lowborn of your court to nobility. They will be eternally grateful.;Élever un roturier de votre cour à la noblesse. Il vous en sera éternellement reconnaissant.;Einen Bürger Ihres Hofes in den Adelsstand erheben. Er wird Ihnen ewig dankbar sein.;;Elevar a un plebeyo de tu corte a la nobleza. Te lo agradecerá eternamente.;;;;;;;;;x
+promote_council_commoner;Promote Commoner to Council;Promouvoir un roturier au conseil;Bürger in den Rat befördern;;Promover a un plebeyo al consejo;;;;;;;;;x
+promote_council_commoner_desc;Appoint a talented commoner to your council. This will upset traditional nobles.;Nommer un roturier talentueux à votre conseil. Cela mécontentera les nobles traditionnels.;Einen talentierten Bürger in Ihren Rat berufen. Das wird traditionelle Adlige verärgern.;;Nombrar a un plebeyo talentoso en tu consejo. Esto molestará a los nobles tradicionales.;;;;;;;;;x
+
+make_donation_church;Make Donation to Church;Faire un don à l'Église;Der Kirche eine Spende machen;;Hacer donación a la Iglesia;;;;;;;;;x
+make_donation_church_desc;Give gold to the Church to earn piety and God's favor.;Donner de l'or à l'Église pour gagner en piété et en faveur divine.;Der Kirche Gold geben, um Frömmigkeit und Gottes Gunst zu erlangen.;;Dar oro a la Iglesia para ganar piedad y el favor de Dios.;;;;;;;;;x
+make_donation_vassal;Give Gift to Vassal;Offrir un cadeau à un vassal;Einem Vasallen ein Geschenk machen;;Dar regalo a un vasallo;;;;;;;;;x
+make_donation_vassal_desc;Share your wealth with a needy vassal to improve relations.;Partager vos richesses avec un vassal dans le besoin pour améliorer les relations.;Ihre Reichtümer mit einem bedürftigen Vasallen teilen, um die Beziehungen zu verbessern.;;Compartir tus riquezas con un vasallo necesitado para mejorar las relaciones.;;;;;;;;;x
+make_donation_people;Provide for the People;Pourvoir au peuple;Für das Volk sorgen;;Proveer al pueblo;;;;;;;;;x
+make_donation_people_desc;Organize feasts and relief efforts to ease the tax burden on your people.;Organiser des festins et des secours pour alléger le fardeau fiscal de votre peuple.;Festmähler und Hilfsmaßnahmen organisieren, um die Steuerlast Ihres Volkes zu erleichtern.;;Organizar banquetes y esfuerzos de ayuda para aliviar la carga fiscal de tu pueblo.;;;;;;;;;x
+give_alms;Give Alms to the Poor;Faire l'aumône aux pauvres;Den Armen Almosen geben;;Dar limosna a los pobres;;;;;;;;;x
+give_alms_desc;Share a small portion of your wealth with the poor.;Partager une petite portion de vos richesses avec les pauvres.;Einen kleinen Teil Ihrer Reichtümer mit den Armen teilen.;;Compartir una pequeña porción de tus riquezas con los pobres.;;;;;;;;;x
+
+toggle_auto_build_on;Enable Auto-Construction;Activer la construction automatique;Automatischen Bau aktivieren;;Activar construcción automática;;;;;;;;;x
+toggle_auto_build_on_desc;Allow your steward to automatically build improvements in your demesne when you have sufficient gold.;Permettre à votre intendant de construire automatiquement des améliorations dans votre domaine lorsque vous avez suffisamment d'or.;Erlauben Sie Ihrem Verwalter, automatisch Verbesserungen in Ihrem Herrschaftsgebiet zu bauen, wenn Sie genug Gold haben.;;Permitir que tu mayordomo construya automáticamente mejoras en tu dominio cuando tengas suficiente oro.;;;;;;;;;x
+toggle_auto_build_off;Disable Auto-Construction;Désactiver la construction automatique;Automatischen Bau deaktivieren;;Desactivar construcción automática;;;;;;;;;x
+toggle_auto_build_off_desc;Stop automatic construction in your demesne.;Arrêter la construction automatique dans votre domaine.;Automatischen Bau in Ihrem Herrschaftsgebiet stoppen.;;Detener la construcción automática en tu dominio.;;;;;;;;;x
+set_build_priority_castle;Prioritize Castle Buildings;Prioriser les bâtiments de château;Schlossgebäude priorisieren;;Priorizar edificios de castillo;;;;;;;;;x
+set_build_priority_city;Prioritize City Buildings;Prioriser les bâtiments de cité;Stadtgebäude priorisieren;;Priorizar edificios de ciudad;;;;;;;;;x
+set_build_priority_temple;Prioritize Temple Buildings;Prioriser les bâtiments de temple;Tempelgebäude priorisieren;;Priorizar edificios de templo;;;;;;;;;x
+
+open_craft_workshop;Open Craft Workshop;Ouvrir l'atelier d'artisanat;Handwerkswerkstatt eröffnen;;Abrir taller de artesanía;;;;;;;;;x
+open_craft_workshop_desc;Establish a workshop to create weapons, jewelry, and other artifacts.;Établir un atelier pour créer des armes, des bijoux et d'autres artefacts.;Eine Werkstatt einrichten, um Waffen, Schmuck und andere Artefakte herzustellen.;;Establecer un taller para crear armas, joyas y otros artefactos.;;;;;;;;;x
+craft_weapon;Forge a Weapon;Forger une arme;Eine Waffe schmieden;;Forjar un arma;;;;;;;;;x
+craft_weapon_desc;Create a sword or other weapon in your workshop.;Créer une épée ou une autre arme dans votre atelier.;Ein Schwert oder eine andere Waffe in Ihrer Werkstatt herstellen.;;Crear una espada u otra arma en tu taller.;;;;;;;;;x
+craft_jewelry;Craft Jewelry;Créer un bijou;Schmuck anfertigen;;Crear joyería;;;;;;;;;x
+craft_jewelry_desc;Create a ring or other jewelry piece.;Créer une bague ou un autre bijou.;Einen Ring oder ein anderes Schmuckstück herstellen.;;Crear un anillo u otra pieza de joyería.;;;;;;;;;x
+craft_book;Write a Book;Écrire un livre;Ein Buch schreiben;;Escribir un libro;;;;;;;;;x
+craft_book_desc;Compose a chronicle, prayer book, or tactical manual.;Composer une chronique, un livre de prières ou un manuel tactique.;Eine Chronik, ein Gebetbuch oder ein taktisches Handbuch verfassen.;;Componer una crónica, libro de oraciones o manual táctico.;;;;;;;;;x
+craft_armor;Forge Armor;Forger une armure;Eine Rüstung schmieden;;Forjar armadura;;;;;;;;;x
+craft_armor_desc;Create protective armor for yourself or others.;Créer une armure protectrice pour vous ou d'autres.;Eine schützende Rüstung für sich selbst oder andere herstellen.;;Crear armadura protectora para ti o para otros.;;;;;;;;;x
+craft_regalia;Create Regalia;Créer des régalias;Regalien schaffen;;Crear regalías;;;;;;;;;x
+craft_regalia_desc;Forge a crown or scepter befitting your royal station.;Forger une couronne ou un sceptre digne de votre rang royal.;Eine Krone oder ein Zepter schmieden, das Ihrem königlichen Stand würdig ist.;;Forjar una corona o cetro digno de tu estación real.;;;;;;;;;x
+
+quick_tournament;Organize Quick Tournament;Organiser un tournoi rapide;Schnelles Turnier organisieren;;Organizar torneo rápido;;;;;;;;;x
+quick_tournament_desc;Host a small tournament to gain prestige and test your skills.;Organiser un petit tournoi pour gagner en prestige et tester vos compétences.;Ein kleines Turnier veranstalten, um Prestige zu gewinnen und Ihre Fähigkeiten zu testen.;;Organizar un pequeño torneo para ganar prestigio y probar tus habilidades.;;;;;;;;;x
+hire_local_mercenaries;Hire Local Mercenaries;Recruter des mercenaires locaux;Lokale Söldner anheuern;;Contratar mercenarios locales;;;;;;;;;x
+hire_local_mercenaries_desc;Recruit local fighters to bolster your armies during wartime.;Recruter des combattants locaux pour renforcer vos armées en temps de guerre.;Lokale Kämpfer rekrutieren, um Ihre Armeen in Kriegszeiten zu verstärken.;;Reclutar luchadores locales para reforzar tus ejércitos en tiempos de guerra.;;;;;;;;;x
+survey_lands;Survey Your Lands;Examiner vos terres;Ihre Ländereien vermessen;;Examinar tus tierras;;;;;;;;;x
+survey_lands_desc;Examine your demesne for resources, hidden opportunities, or fertile land.;Examiner votre domaine pour des ressources, des opportunités cachées ou des terres fertiles.;Ihr Herrschaftsgebiet auf Ressourcen, versteckte Möglichkeiten oder fruchtbares Land untersuchen.;;Examinar tu dominio en busca de recursos, oportunidades ocultas o tierras fértiles.;;;;;;;;;x
+
+# ============================================
+# EVENEMENTS
+# ============================================
+ck2imp_1_desc;Select a commoner from your court whom you wish to elevate to nobility.;Sélectionnez un roturier de votre cour que vous souhaitez élever à la noblesse.;Wählen Sie einen Bürger aus Ihrem Hof, den Sie in den Adelsstand erheben möchten.;;Selecciona un plebeyo de tu corte al que desees elevar a la nobleza.;;;;;;;;;x
+ck2imp_1_opt_select;Choose a worthy commoner;Choisir un roturier digne;Einen würdigen Bürger wählen;;Elegir un plebeyo digno;;;;;;;;;x
+
+ck2imp_2_desc;You have selected [target_character.GetTitledFirstName]. How do you wish to ennoble them?;Vous avez sélectionné [target_character.GetTitledFirstName]. Comment souhaitez-vous l'anoblir ?;Sie haben [target_character.GetTitledFirstName] ausgewählt. Wie möchten Sie ihn adeln?;;Has seleccionado a [target_character.GetTitledFirstName]. ¿Cómo deseas ennoblecerlo?;;;;;;;;;x
+ck2imp_2_opt_grant_barony;Grant them a barony;Le conférer une baronnie;Ihm eine Baronie verleihen;;Concederle una baronía;;;;;;;;;x
+ck2imp_2_opt_grant_honorary;Give honorary title only;Donner uniquement un titre honorifique;Nur einen Ehrentitel geben;;Dar solo título honorífico;;;;;;;;;x
+
+ck2imp_5_desc;Choose which talented commoner you wish to promote to your council.;Choisissez quel roturier talentueux vous souhaitez promouvoir à votre conseil.;Wählen Sie, welchen talentierten Bürger Sie in Ihren Rat befördern möchten.;;Elige qué plebeyo talentoso deseas promover a tu consejo.;;;;;;;;;x
+ck2imp_5_opt_chancellor;Select a diplomat (Chancellor);Sélectionner un diplomate (Chancelier);Einen Diplomaten wählen (Kanzler);;Seleccionar diplomático (Canciller);;;;;;;;;x
+ck2imp_5_opt_marshal;Select a warrior (Marshal);Sélectionner un guerrier (Maréchal);Einen Krieger wählen (Marschall);;Seleccionar guerrero (Mariscal);;;;;;;;;x
+ck2imp_5_opt_steward;Select a steward (Steward);Sélectionner un intendant (Intendant);Einen Verwalter wählen (Verwalter);;Seleccionar mayordomo (Mayordomo);;;;;;;;;x
+ck2imp_5_opt_spymaster;Select an intriguer (Spymaster);Sélectionner un intrigant (Maître-espion);Einen Intriganen wählen (Spionagemeister);;Seleccionar intrigante (Maestro de espías);;;;;;;;;x
+ck2imp_5_opt_chaplain;Select a scholar (Court Chaplain);Sélectionner un érudit (Aumônier);Einen Gelehrten wählen (Hofkaplan);;Seleccionar erudito (Capellán de la corte);;;;;;;;;x
+
+ck2imp_6_desc;[target_character.GetTitledFirstName] is grateful for this unprecedented honor.;[target_character.GetTitledFirstName] est reconnaissant pour cet honneur sans précédent.;[target_character.GetTitledFirstName] ist für diese beispiellose Ehre dankbar.;;[target_character.GetTitledFirstName] está agradecido por este honor sin precedentes.;;;;;;;;;x
+ck2imp_6_opt_confirm;Confirm the appointment;Confirmer la nomination;Die Ernennung bestätigen;;Confirmar el nombramiento;;;;;;;;;x
+
+ck2imp_10_desc;How much do you wish to donate to the Church?;Combien souhaitez-vous donner à l'Église ?;Wie viel möchten Sie der Kirche spenden?;;¿Cuánto deseas donar a la Iglesia?;;;;;;;;;x
+ck2imp_10_opt_small;Small donation (20 gold);Petit don (20 pièces d'or);Kleine Spende (20 Gold);;Donación pequeña (20 oro);;;;;;;;;x
+ck2imp_10_opt_medium;Medium donation (50 gold);Don moyen (50 pièces d'or);Mittlere Spende (50 Gold);;Donación mediana (50 oro);;;;;;;;;x
+ck2imp_10_opt_large;Large donation (100 gold);Grand don (100 pièces d'or);Große Spende (100 Gold);;Donación grande (100 oro);;;;;;;;;x
+
+ck2imp_15_desc;How much do you wish to give to your vassal?;Combien souhaitez-vous donner à votre vassal ?;Wie viel möchten Sie Ihrem Vasallen geben?;;¿Cuánto deseas dar a tu vasallo?;;;;;;;;;x
+ck2imp_15_opt_small;Small gift (10 gold);Petit cadeau (10 pièces d'or);Kleines Geschenk (10 Gold);;Regalo pequeño (10 oro);;;;;;;;;x
+ck2imp_15_opt_medium;Medium gift (25 gold);Cadeau moyen (25 pièces d'or);Mittleres Geschenk (25 Gold);;Regalo mediano (25 oro);;;;;;;;;x
+ck2imp_15_opt_large;Large gift (50 gold);Grand cadeau (50 pièces d'or);Großes Geschenk (50 Gold);;Regalo grande (50 oro);;;;;;;;;x
+
+ck2imp_20_desc;How much do you wish to spend on your people's welfare?;Combien souhaitez-vous dépenser pour le bien-être de votre peuple ?;Wie viel möchten Sie für das Wohlergehen Ihres Volkes ausgeben?;;¿Cuánto deseas gastar en el bienestar de tu pueblo?;;;;;;;;;x
+ck2imp_20_opt_small;Modest feast (30 gold);Festin modeste (30 pièces d'or);Bescheidenes Festmahl (30 Gold);;Banquete modesto (30 oro);;;;;;;;;x
+ck2imp_20_opt_large;Grand festival (75 gold);Grand festival (75 pièces d'or);Großes Festival (75 Gold);;Gran festival (75 oro);;;;;;;;;x
+
+ck2imp_25_desc;Give alms to the poor and needy.;Faire l'aumône aux pauvres et nécessiteux.;Den Armen und Bedürftigen Almosen geben.;;Dar limosna a los pobres y necesitados.;;;;;;;;;x
+ck2imp_25_opt_give;Give generously;Donner généreusement;Großzügig geben;;Dar generosamente;;;;;;;;;x
+
+ck2imp_30_desc;Auto-construction is now enabled. Your steward will automatically build improvements when you have sufficient gold.;La construction automatique est maintenant activée. Votre intendant construira automatiquement des améliorations lorsque vous aurez suffisamment d'or.;Der automatische Bau ist jetzt aktiviert. Ihr Verwalter wird automatisch Verbesserungen bauen, wenn Sie genug Gold haben.;;La construcción automática está ahora activada. Tu mayordomo construirá automáticamente mejoras cuando tengas suficiente oro.;;;;;;;;;x
+ck2imp_30_opt_ok;Understood;Compris;Verstanden;;Entendido;;;;;;;;;x
+ck2imp_30_tooltip;Your steward will build one building per month if you have over 100 gold;Votre intendant construira un bâtiment par mois si vous avez plus de 100 pièces d'or;Ihr Verwalter wird ein Gebäude pro Monat bauen, wenn Sie über 100 Gold haben;;Tu mayordomo construirá un edificio por mes si tienes más de 100 de oro;;;;;;;;;x
+
+ck2imp_31_desc;Auto-construction is now disabled. You will need to manually build improvements.;La construction automatique est maintenant désactivée. Vous devrez construire manuellement les améliorations.;Der automatische Bau ist jetzt deaktiviert. Sie müssen Verbesserungen manuell bauen.;;La construcción automática está ahora desactivada. Necesitarás construir mejoras manualmente.;;;;;;;;;x
+ck2imp_31_opt_ok;Understood;Compris;Verstanden;;Entendido;;;;;;;;;x
+
+ck2imp_100_desc;You have opened a craft workshop. You can now forge weapons, craft jewelry, and create other artifacts.;Vous avez ouvert un atelier d'artisanat. Vous pouvez maintenant forger des armes, créer des bijoux et d'autres artefacts.;Sie haben eine Handwerkswerkstatt eröffnet. Sie können nun Waffen schmieden, Schmuck anfertigen und andere Artefakte herstellen.;;Has abierto un taller de artesanía. Ahora puedes forjar armas, crear joyas y otros artefactos.;;;;;;;;;x
+ck2imp_100_opt_ok;Excellent!;Excellent!;Ausgezeichnet!;;¡Excelente!;;;;;;;;;x
+
+ck2imp_101_desc;Your smiths work diligently at the forge...;Vos forgerons travaillent diligemment à la forge...;Ihre Schmiede arbeiten fleißig an der Esse...;;Tus herreros trabajan diligentemente en la forja...;;;;;;;;;x
+ck2imp_101_opt_result;Examine the result;Examiner le résultat;Das Ergebnis untersuchen;;Examinar el resultado;;;;;;;;;x
+
+ck2imp_102_desc;Your jewelers carefully craft a piece...;Vos bijoutiers façonnent soigneusement une pièce...;Ihre Juweliere fertigen sorgfältig ein Stück an...;;Tus joyeros elaboran cuidadosamente una pieza...;;;;;;;;;x
+ck2imp_102_opt_result;Admire the jewelry;Admirer le bijou;Den Schmuck bewundern;;Admirar la joya;;;;;;;;;x
+
+ck2imp_103_desc;You dedicate time to writing and scholarship...;Vous consacrez du temps à l'écriture et à l'érudition...;Sie widmen Zeit dem Schreiben und der Gelehrsamkeit...;;Dedicas tiempo a la escritura y la erudición...;;;;;;;;;x
+ck2imp_103_opt_result;Complete the work;Achever l'œuvre;Das Werk vollenden;;Completar la obra;;;;;;;;;x
+
+ck2imp_104_desc;Your armorers hammer and shape the metal...;Vos armuriers martèlent et façonnent le métal...;Ihre Rüstungsschmiede hämmern und formen das Metall...;;Tus armeros martillan y dan forma al metal...;;;;;;;;;x
+ck2imp_104_opt_result;Inspect the armor;Inspecter l'armure;Die Rüstung inspizieren;;Inspeccionar la armadura;;;;;;;;;x
+
+ck2imp_105_desc;Master craftsmen labor for weeks on your regalia...;Des maîtres artisans travaillent pendant des semaines sur vos régalias...;Meisterhandwerker arbeiten Wochen an Ihren Regalien...;;Maestros artesanos trabajan durante semanas en tus regalías...;;;;;;;;;x
+ck2imp_105_opt_result;Behold your regalia;Contempler vos régalias;Ihre Regalien betrachten;;Contemplar tus regalías;;;;;;;;;x
+
+ck2imp_200_desc;The tournament grounds are prepared. Knights and warriors gather to test their skills.;Les lists du tournoi sont préparés. Des chevaliers et guerriers se rassemblent pour tester leurs compétences.;Die Turnierplätze sind vorbereitet. Ritter und Krieger versammeln sich, um ihre Fähigkeiten zu testen.;;Los campos del torneo están preparados. Caballeros y guerreros se reúnen para probar sus habilidades.;;;;;;;;;x
+ck2imp_200_opt_result;See the results;Voir les résultats;Die Ergebnisse sehen;;Ver los resultados;;;;;;;;;x
+
+ck2imp_201_desc;Local fighters have answered your call for mercenaries.;Des combattants locaux ont répondu à votre appel pour des mercenaires.;Lokale Kämpfer haben auf Ihren Ruf nach Söldnern geantwortet.;;Luchadores locales han respondido a tu llamado de mercenarios.;;;;;;;;;x
+ck2imp_201_opt_recruit;Recruit them;Les recruter;Sie rekrutieren;;Reclutarlos;;;;;;;;;x
+
+ck2imp_202_desc;Your surveyors examine the land, looking for resources and opportunities.;Vos arpenteurs examinent les terres, cherchant des ressources et opportunités.;Ihre Vermesser untersuchen das Land und suchen nach Ressourcen und Möglichkeiten.;;Tus agrimensores examinan la tierra, buscando recursos y oportunidades.;;;;;;;;;x
+ck2imp_202_opt_result;Review their findings;Examiner leurs découvertes;Ihre Funde überprüfen;;Revisar sus hallazgos;;;;;;;;;x
+ck2imp_202_tooltip_resources;Valuable resources have been discovered!;Des ressources précieuses ont été découvertes !;Wertvolle Ressourcen wurden entdeckt!;;¡Se han descubierto recursos valiosos!;;;;;;;;;x
+
+# ============================================
+# ARTIFACTS
+# ============================================
+rusty_sword_desc;An old sword of poor quality. Better than nothing.;Une vieille épée de qualité médiocre. Mieux que rien.;Ein altes Schwert von schlechter Qualität. Besser als nichts.;;Una espada vieja de calidad pobre. Mejor que nada.;;;;;;;;;x
+steel_sword_desc;A well-crafted steel sword.;Une épée en acier bien forgée.;Ein gut geschmiedetes Stahlschwert.;;Una espada de acero bien forjada.;;;;;;;;;x
+fine_steel_sword_desc;A masterwork steel sword, balanced and deadly.;Une épée d'acier de maître, équilibrée et mortelle.;Ein Meisterwerk-Stahlschwert, ausbalanciert und tödlich.;;Una espada de acero maestra, equilibrada y mortal.;;;;;;;;;x
+copper_ring_desc;A simple copper ring.;Une simple bague en cuivre.;Ein einfacher Kupferring.;;Un simple anillo de cobre.;;;;;;;;;x
+silver_ring_desc;A finely crafted silver ring.;Une bague en argent finement travaillée.;Ein fein gearbeiteter Silberring.;;Un anillo de plata finamente elaborado.;;;;;;;;;x
+gold_ring_desc;A magnificent gold ring.;Une magnifique bague en or.;Ein prächtiger Goldring.;;Un magnífico anillo de oro.;;;;;;;;;x
+chronicle_book_desc;A detailed historical chronicle of the realm.;Une chronique historique détaillée du royaume.;Eine detaillierte historische Chronik des Reiches.;;Una crónica histórica detallada del reino.;;;;;;;;;x
+prayer_book_desc;A beautifully illuminated book of prayers.;Un livre de prières magnifiquement enluminé.;Ein wunderschön illuminiertes Gebetbuch.;;Un libro de oraciones bellamente iluminado.;;;;;;;;;x
+tactical_manual_desc;A comprehensive guide to warfare and strategy.;Un guide complet de la guerre et de la stratégie.;Ein umfassender Leitfaden für Kriegsführung und Strategie.;;Una guía completa de guerra y estrategia.;;;;;;;;;x
+poetry_collection_desc;A collection of elegant poetry.;Une collection de poésie élégante.;Eine Sammlung eleganter Poesie.;;Una colección de poesía elegante.;;;;;;;;;x
+leather_armor_desc;Basic leather armor offering minimal protection.;Une armure de base en cuir offrant une protection minimale.;Eine einfache Lederrüstung mit minimaler Schutzwirkung.;;Armadura básica de cuero que ofrece protección mínima.;;;;;;;;;x
+chain_armor_desc;Reliable chainmail armor.;Une armure de mailles fiable.;Eine zuverlässige Kettenhemd-Rüstung.;;Armadura confiable de malla.;;;;;;;;;x
+plate_armor_desc;Heavy plate armor offering excellent protection.;Une lourde armure de plaques offrant une excellente protection.;Eine schwere Plattenrüstung mit ausgezeichnetem Schutz.;;Armadura pesada de placas que ofrece excelente protección.;;;;;;;;;x
+simple_crown_desc;A modest crown fit for a king.;Une couronne modeste digne d'un roi.;Eine bescheidene Krone, würdig eines Königs.;;Una corona modesta digna de un rey.;;;;;;;;;x
+ornate_crown_desc;An ornate crown decorated with gems.;Une couronne ornée décorée de gemmes.;Eine verzierte Krone, geschmückt mit Edelsteinen.;;Una corona ornamentada decorada con gemas.;;;;;;;;;x
+majestic_crown_desc;A truly majestic crown of extraordinary craftsmanship.;Une couronne vraiment majestueuse d'un artisanat extraordinaire.;Eine wahrhaft majestätische Krone von außergewöhnlicher Handwerkskunst.;;Una corona verdaderamente majestuosa de artesanía extraordinaria.;;;;;;;;;x
+
+# ============================================
+# TRAITS
+# ============================================
+ennobled;Ennobled;Anobli;Adlig;;Noble;;;;;;;;;x
+ennobled_desc;This person was elevated from common birth to noble status.;Cette personne a été élevée de la naissance commune au statut noble.;Diese Person wurde vom einfachen Bürger in den Adelsstand erhoben.;;Esta persona fue elevada del nacimiento común al estatus noble.;;;;;;;;;x
+
+# ============================================
+# BUILDINGS
+# ============================================
+ca_watchtower_1_desc;Towers that improve the castle's defensive capabilities and provide early warning of approaching enemies.;Des tours qui améliorent les capacités défensives du château et fournissent un avertissement précoce des ennemis approchants.;Türme, die die Verteidigungsfähigkeit der Burg verbessern und frühe Warnung vor herannahenden Feinden bieten.;;Torres que mejoran las capacidades defensivas del castillo y proporcionan advertencia temprana de enemigos acercándose.;;;;;;;;;x
+ca_watchtower_2_desc;Advanced watchtowers with better visibility and signaling capabilities.;Des tours de guet avancées avec une meilleure visibilité et des capacités de signalisation.;Fortgeschrittene Wachtürme mit besserer Sicht und Signalisierungsfähigkeiten.;;Torres de vigilancia avanzadas con mejor visibilidad y capacidades de señalización.;;;;;;;;;x
+ca_royal_stables_1_desc;Stables housing the finest horses for the lord's cavalry.;Des écuries abritant les meilleurs chevaux pour la cavalerie du seigneur.;Ställe, die die feinsten Pferde für die Kavallerie des Lords beherbergen.;;Caballerizas que albergan los mejores caballos para la caballería del señor.;;;;;;;;;x
+ca_royal_stables_2_desc;Expanded stables with breeding facilities for warhorses.;Des écuries agrandies avec des installations d'élevage pour chevaux de guerre.;Erweiterte Ställe mit Zuchtanlagen für Kriegspferde.;;Caballerizas ampliadas con instalaciones de cría para caballos de guerra.;;;;;;;;;x
+ca_elite_barracks_1_desc;Barracks housing elite troops with better training and equipment.;Des casernes abritant des troupes d'élite avec un meilleur entraînement et équipement.;Kasernen, die Elite-Truppen mit besserer Ausbildung und Ausrüstung beherbergen.;;Cuarteles que albergan tropas de élite con mejor entrenamiento y equipo.;;;;;;;;;x
+ca_elite_barracks_2_desc;Elite barracks with advanced training grounds and facilities.;Des casernes d'élite avec terrains d'entraînement avancés et installations.;Elite-Kasernen mit fortgeschrittenen Trainingsgeländen und Einrichtungen.;;Cuarteles de élite con campos de entrenamiento avanzados e instalaciones.;;;;;;;;;x
+ca_guards_hall_1_desc;A hall for the castle's personal guard.;Une salle pour la garde personnelle du château.;Eine Halle für die persönliche Garde der Burg.;;Un salón para la guardia personal del castillo.;;;;;;;;;x
+ca_treasury_1_desc;A secure vault for storing the lord's wealth.;Un coffre-fort sécurisé pour stocker les richesses du seigneur.;Ein sicherer Tresor zur Aufbewahrung des Reichtums des Lords.;;Una bóveda segura para almacenar las riquezas del señor.;;;;;;;;;x
+ca_treasury_2_desc;An expanded treasury with better security and organization.;Un trésor agrandi avec une meilleure sécurité et organisation.;Ein erweiterter Schatz mit besserer Sicherheit und Organisation.;;Un tesoro ampliado con mejor seguridad y organización.;;;;;;;;;x
+ca_chapel_1_desc;A small chapel for private worship.;Une petite chapelle pour le culte privé.;Eine kleine Kapelle für privaten Gottesdienst.;;Una pequeña capilla para culto privado.;;;;;;;;;x
+ca_chapel_2_desc;A larger chapel capable of hosting important religious ceremonies.;Une chapelle plus grande capable d'accueillir d'importantes cérémonies religieuses.;Eine größere Kapelle, die wichtige religiöse Zeremonien aufnehmen kann.;;Una capilla más grande capaz de albergar importantes ceremonias religiosas.;;;;;;;;;x
+ca_great_hall_1_desc;A magnificent hall for receiving guests and holding court.;Une salle magnifique pour recevoir des invités et tenir cour.;Eine prächtige Halle zum Empfangen von Gästen und Abhalten des Hofes.;;Un salón magnífico para recibir invitados y celebrar audiencias.;;;;;;;;;x
+ca_mystic_tower_desc;A mysterious tower said to hold ancient knowledge and power.;Une tour mystérieuse censée renfermer un savoir et un pouvoir anciens.;Ein mysteriöser Turm, der angeblich uraltes Wissen und Macht birgt.;;Una torre misteriosa que se dice guarda conocimiento y poder antiguos.;;;;;;;;;x
+
+ct_trading_post_1_desc;A commercial outpost for conducting trade.;Un comptoir commercial pour effectuer des échanges.;Ein Handelsposten zum Durchführen von Handel.;;Un puesto comercial para realizar transacciones.;;;;;;;;;x
+ct_trading_post_2_desc;An expanded trading post with better storage and security.;Un comptoir commercial agrandi avec un meilleur stockage et sécurité.;Ein erweiterter Handelsposten mit besserer Lagerung und Sicherheit.;;Un puesto comercial ampliado con mejor almacenamiento y seguridad.;;;;;;;;;x
+ct_trading_post_3_desc;A major commercial hub attracting merchants from far and wide.;Un grand centre commercial attirant des marchands de partout.;Ein wichtiger Handelsknotenpunkt, der Händler aus der ganzen Welt anzieht.;;Un importante centro comercial que atrae mercaderes de todas partes.;;;;;;;;;x
+ct_bank_1_desc;A banking house offering financial services.;Une maison bancaire offrant des services financiers.;Ein Bankhaus, das Finanzdienstleistungen anbietet.;;Una casa bancaria que ofrece servicios financieros.;;;;;;;;;x
+ct_bank_2_desc;A major bank capable of handling large transactions and loans.;Une banque importante capable de gérer de grandes transactions et prêts.;Eine wichtige Bank, die in der Lage ist, große Transaktionen und Darlehen zu handhaben.;;Un banco importante capaz de manejar grandes transacciones y préstamos.;;;;;;;;;x
+ct_hospital_1_desc;A medical facility for treating the sick and wounded.;Un établissement médical pour soigner les malades et blessés.;Eine medizinische Einrichtung zur Behandlung von Kranken und Verwundeten.;;Una instalación médica para tratar a los enfermos y heridos.;;;;;;;;;x
+ct_hospital_2_desc;An expanded hospital with better facilities and trained physicians.;Un hôpital agrandi avec de meilleures installations et médecins qualifiés.;Ein erweitertes Krankenhaus mit besseren Einrichtungen und ausgebildeten Ärzten.;;Un hospital ampliado con mejores instalaciones y médicos capacitados.;;;;;;;;;x
+ct_university_1_desc;An institution of higher learning.;Une institution d'enseignement supérieur.;Eine Institution höherer Bildung.;;Una institución de educación superior.;;;;;;;;;x
+ct_university_2_desc;A major university attracting scholars from across the realm.;Une grande université attirant des érudits de tout le royaume.;Eine wichtige Universität, die Gelehrte aus dem ganzen Reich anzieht.;;Una gran universidad que atrae eruditos de todo el reino.;;;;;;;;;x
+ct_arsenal_1_desc;A workshop for producing weapons and military equipment.;Un atelier pour produire des armes et équipement militaire.;Eine Werkstatt zur Herstellung von Waffen und militärischer Ausrüstung.;;Un taller para producir armas y equipo militar.;;;;;;;;;x
+ct_arsenal_2_desc;An expanded arsenal capable of equipping large armies.;Un arsenal agrandi capable d'équiper de grandes armées.;Ein erweitertes Arsenal, das in der Lage ist, große Armeen auszurüsten.;;Un arsenal ampliado capaz de equipar grandes ejércitos.;;;;;;;;;x
+ct_seaport_1_desc;A port facility for maritime trade.;Un port pour le commerce maritime.;Eine Hafenanlage für Seehandel.;;Una instalación portuaria para comercio marítimo.;;;;;;;;;x
+ct_seaport_2_desc;An expanded seaport with docks and warehouses.;Un port maritime agrandi avec quais et entrepôts.;Ein erweiterter Seehafen mit Docks und Lagerhäusern.;;Un puerto marítimo ampliado con muelles y almacenes.;;;;;;;;;x
+ct_artisan_quarter_1_desc;A district for skilled craftsmen and artisans.;Un quartier pour artisans qualifiés.;Ein Viertel für qualifizierte Handwerker und Kunsthandwerker.;;Un distrito para artesanos calificados.;;;;;;;;;x
+ct_artisan_quarter_2_desc;An expanded artisan quarter with workshops and guilds.;Un quartier artisanal agrandi avec ateliers et guildes.;Ein erweitertes Handwerkerviertel mit Werkstätten und Gilden.;;Un barrio artesanal ampliado con talleres y gremios.;;;;;;;;;x
+ct_theater_1_desc;A venue for entertainment and cultural events.;Un lieu pour le divertissement et événements culturels.;Ein Ort für Unterhaltung und kulturelle Veranstaltungen.;;Un lugar para entretenimiento y eventos culturales.;;;;;;;;;x
+
+tp_cloister_1_desc;A peaceful cloister for monks and prayer.;Un cloître paisible pour moines et prière.;Ein friedliches Kloster für Mönche und Gebet.;;Un claustro pacífico para monjes y oración.;;;;;;;;;x
+tp_cloister_2_desc;An expanded cloister with gardens and scriptorium.;Un cloître agrandi avec jardins et scriptorium.;Ein erweitertes Kloster mit Gärten und Skriptorium.;;Un claustro ampliado con jardines y scriptorium.;;;;;;;;;x
+tp_scriptorium_1_desc;A room for copying and illuminating manuscripts.;Une salle pour copier et enluminer des manuscrits.;Ein Raum zum Kopieren und Illuminieren von Manuskripten.;;Una sala para copiar e iluminar manuscritos.;;;;;;;;;x
+tp_scriptorium_2_desc;An expanded scriptorium for producing books.;Un scriptorium agrandi pour produire des livres.;Ein erweitertes Skriptorium zur Buchproduktion.;;Un scriptorium ampliado para producir libros.;;;;;;;;;x
+tp_monastic_hospital_1_desc;A hospital run by the religious order.;Un hôpital dirigé par l'ordre religieux.;Ein vom religiösen Orden geführtes Krankenhaus.;;Un hospital dirigido por la orden religiosa.;;;;;;;;;x
+tp_monastic_hospital_2_desc;An expanded monastic hospital with better facilities.;Un hôpital monastique agrandi avec de meilleures installations.;Ein erweitertes Klosterkrankenhaus mit besseren Einrichtungen.;;Un hospital monástico ampliado con mejores instalaciones.;;;;;;;;;x
+tp_cathedral_wing_1_desc;An extension of the main cathedral.;Une extension de la cathédrale principale.;Eine Erweiterung der Hauptkathedrale.;;Una extensión de la catedral principal.;;;;;;;;;x
+tp_cathedral_wing_2_desc;A major wing capable of hosting large ceremonies.;Une grande aile capable d'accueillir de grandes cérémonies.;Ein großer Flügel, der in der Lage ist, große Zeremonien aufzunehmen.;;Un gran ala capaz de albergar grandes ceremonias.;;;;;;;;;x
+tp_defense_tower_1_desc;A defensive tower to protect the faithful.;Une tour défensive pour protéger les fidèles.;Ein Verteidigungsturm zum Schutz der Gläubigen.;;Una torre defensiva para proteger a los fieles.;;;;;;;;;x
+tp_reliquary_desc;A shrine to house holy relics.;Un sanctuaire pour abriter des reliques sacrées.;Ein Schrein zur Aufbewahrung heiliger Reliquien.;;Un santuario para albergar reliquias sagradas.;;;;;;;;;x
+tp_gardens_1_desc;Peaceful gardens for meditation and reflection.;Des jardins paisibles pour méditation et réflexion.;Friedliche Gärten für Meditation und Besinnung.;;Jardines pacíficos para meditación y reflexión.;;;;;;;;;x
+tp_gardens_2_desc;Expanded gardens with medicinal plants and flowers.;Des jardins agrandis avec plantes médicinales et fleurs.;Erweiterte Gärten mit Heilpflanzen und Blumen.;;Jardines ampliados con plantas medicinales y flores.;;;;;;;;;x
+tp_holy_pillar_desc;A monumental pillar blessed by the highest religious authority.;Un pilier monumental béni par la plus haute autorité religieuse.;Eine monumentale Säule, gesegnet von der höchsten religiösen Autorität.;;Un pilar monumental bendecido por la más alta autoridad religiosa.;;;;;;;;;x
+
+tb_fortified_enclosure_1_desc;A defensive enclosure around the tribal settlement.;Une enceinte défensive autour du campement tribal.;Eine defensive Umzäunung um die Siedlung des Stammes.;;Un recinto defensivo alrededor del asentamiento tribal.;;;;;;;;;x
+tb_fortified_enclosure_2_desc;An improved defensive wall with better fortifications.;Un mur défensif amélioré avec de meilleures fortifications.;Eine verbesserte Verteidigungsmauer mit besseren Befestigungen.;;Un muro defensivo mejorado con mejores fortificaciones.;;;;;;;;;x
+tb_chieftain_hut_1_desc;The dwelling of the tribal chief.;L'habitation du chef tribal.;Die Wohnung des Stammeshäuptlings.;;La morada del jefe tribal.;;;;;;;;;x
+tb_chieftain_hut_2_desc;An expanded dwelling befitting a powerful chief.;Une habitation agrandie digne d'un puissant chef.;Eine erweiterte Wohnung, die eines mächtigen Häuptlings würdig ist.;;Una morada ampliada digna de un poderoso jefe.;;;;;;;;;x
+tb_tribal_altar_1_desc;A sacred altar for tribal rituals.;Un autel sacré pour les rituels tribaux.;Ein heiliger Altar für Stammesrituale.;;Un altar sagrado para rituales tribales.;;;;;;;;;x
+tb_tribal_altar_2_desc;An expanded altar for important ceremonies.;Un autel agrandi pour d'importantes cérémonies.;Ein erweiterter Altar für wichtige Zeremonien.;;Un altar ampliado para ceremonias importantes.;;;;;;;;;x
+tb_training_ground_1_desc;A field for training tribal warriors.;Un champ pour entraîner les guerriers tribaux.;Ein Feld zum Trainieren von Stammeskriegern.;;Un campo para entrenar guerreros tribales.;;;;;;;;;x
+tb_training_ground_2_desc;An expanded training ground with better equipment.;Un terrain d'entraînement agrandi avec un meilleur équipement.;Ein erweitertes Trainingsgelände mit besserer Ausrüstung.;;Un campo de entrenamiento ampliado con mejor equipo.;;;;;;;;;x
+tb_tribal_market_1_desc;A gathering place for trade and exchange.;Un lieu de rassemblement pour le commerce et l'échange.;Ein Treffpunkt für Handel und Austausch.;;Un lugar de reunión para comercio e intercambio.;;;;;;;;;x
+tb_tribal_market_2_desc;An expanded market attracting traders from neighboring tribes.;Un marché agrandi attirant des commerçants des tribus voisines.;Ein erweiterter Markt, der Händler aus benachbarten Stämmen anzieht.;;Un mercado ampliado que atrae comerciantes de tribus vecinas.;;;;;;;;;x
+tb_tribal_forge_1_desc;A basic forge for crafting weapons and tools.;Une forge basique pour forger des armes et outils.;Eine einfache Schmiede zum Herstellen von Waffen und Werkzeugen.;;Una forja básica para fabricar armas y herramientas.;;;;;;;;;x
+tb_tribal_forge_2_desc;An improved forge capable of producing better equipment.;Une forge améliorée capable de produire un meilleur équipement.;Eine verbesserte Schmiede, die in der Lage ist, bessere Ausrüstung herzustellen.;;Una forja mejorada capaz de producir mejor equipo.;;;;;;;;;x
+tb_sacred_totem_desc;A totem blessed by the tribal shamans.;Un totem béni par les chamans tribaux.;Ein von den Stammesschamanen gesegnetes Totem.;;Un tótem bendecido por los chamanes tribales.;;;;;;;;;x
+tb_longhouse_1_desc;A large communal dwelling.;Une grande habitation communale.;Eine große Gemeinschaftswohnung.;;Una gran morada comunal.;;;;;;;;;x
+tb_longhouse_2_desc;An expanded longhouse capable of hosting many families.;Une grande maison aménagée capable d'accueillir de nombreuses familles.;Ein erweitertes Langhaus, das viele Familien aufnehmen kann.;;Una casa larga ampliada capaz de albergar a muchas familias.;;;;;;;;;x
+tb_irrigated_fields_1_desc;Fields with basic irrigation for better crops.;Des champs avec une irrigation basique pour de meilleures récoltes.;Felder mit einfacher Bewässerung für bessere Ernten.;;Campos con riego básico para mejores cosechas.;;;;;;;;;x
+tb_irrigated_fields_2_desc;An expanded irrigation system covering more fields.;Un système d'irrigation agrandi couvrant plus de champs.;Ein erweitertes Bewässerungssystem, das mehr Felder abdeckt.;;Un sistema de riego ampliado que cubre más campos.;;;;;;;;;x
+
+ft_watchtower_enhanced_1_desc;An improved watchtower with better visibility.;Une tour de guet améliorée avec une meilleure visibilité.;Ein verbesserter Wachturm mit besserer Sicht.;;Una torre de vigilancia mejorada con mejor visibilidad.;;;;;;;;;x
+ft_watchtower_enhanced_2_desc;A major watchtower with signaling capabilities.;Une grande tour de guet avec capacités de signalisation.;Ein großer Wachturm mit Signalisierungsfähigkeiten.;;Una gran torre de vigilancia con capacidades de señalización.;;;;;;;;;x
+ft_bastion_1_desc;A strong defensive bastion.;Un bastion défensif fort.;Eine starke Verteidigungsbastion.;;Una fuerte bastión defensiva.;;;;;;;;;x
+ft_bastion_2_desc;A major bastion capable of withstanding sieges.;Un grand bastion capable de résister aux sièges.;Eine große Bastion, die Belagerungen standhält.;;Una gran bastión capaz de resistir asedios.;;;;;;;;;x
+
+tp_warehouse_1_desc;Storage facilities for trade goods.;Installations de stockage pour marchandises.;Lagereinrichtungen für Handelswaren.;;Instalaciones de almacenamiento para bienes comerciales.;;;;;;;;;x
+tp_warehouse_2_desc;Expanded storage with better organization and security.;Stockage agrandi avec meilleure organisation et sécurité.;Erweiterter Lagerplatz mit besserer Organisation und Sicherheit.;;Almacenamiento ampliado con mejor organización y seguridad.;;;;;;;;;x
+tp_reinforced_dock_1_desc;Improved docking facilities.;Installations d'accostage améliorées.;Verbesserte Anlegemöglichkeiten.;;Instalaciones de atraque mejoradas.;;;;;;;;;x
+tp_reinforced_dock_2_desc;Major port facilities capable of handling large vessels.;Grandes installations portuaires capables de gérer de grands navires.;Große Hafenanlagen, die große Schiffe bewältigen können.;;Grandes instalaciones portuarias capaces de manejar grandes embarcaciones.;;;;;;;;;x
+
+# ============================================
+# OPINION MODIFIERS
+# ============================================
+opinion_grateful;Grateful;Reconnaissant;Dankbar;;Agradecido;;;;;;;;;x
+opinion_very_grateful;Very Grateful;Très reconnaissant;Sehr dankbar;;Muy agradecido;;;;;;;;;x
+opinion_generous;Generous;Généreux;Großzügig;;Generoso;;;;;;;;;x
+opinion_very_generous;Very Generous;Très généreux;Sehr großzügig;;Muy generoso;;;;;;;;;x
+opinion_impressed;Impressed;Impressionné;Beeindruckt;;Impresionado;;;;;;;;;x
+opinion_disappointed;Disappointed;Déçu;Enttäuscht;;Decepcionado;;;;;;;;;x
+
+# ============================================
+# PROVINCE MODIFIERS
+# ============================================
+dONATED_TO_CHURCH;Donated to Church;Don à l'Église;An die Kirche gespendet;;Donado a la Iglesia;;;;;;;;;x
+DONATED_TO_CHURCH_DESC;Recent donation to the Church has pleased the local clergy.;Le don récent à l'Église a plu au clergé local.;Die jüngste Spende an die Kirche hat dem örtlichen Klerus gefallen.;;La donación reciente a la Iglesia ha complacido al clero local.;;;;;;;;;x
+generous_donation;Generous Donation;Don généreux;Großzügige Spende;;Generosa donación;;;;;;;;;x
+GENEROUS_DONATION_DESC;A generous donation has improved relations with the Church.;Un don généreux a amélioré les relations avec l'Église.;Eine großzügige Spende hat die Beziehungen zur Kirche verbessert.;;Una generosa donación ha mejorado las relaciones con la Iglesia.;;;;;;;;;x
+major_donation;Major Donation;Grand don;Große Spende;;Gran donación;;;;;;;;;x
+MAJOR_DONATION_DESC;A major donation has greatly impressed the Church.;Un grand don a grandement impressionné l'Église.;Eine große Spende hat die Kirche stark beeindruckt.;;Una gran donación ha impresionado enormemente a la Iglesia.;;;;;;;;;x
+popular_relief;Popular Relief;Soulagement populaire;Beliebte Erleichterung;;Alivio popular;;;;;;;;;x
+POPULAR_RELIEF_DESC;The ruler has provided relief to the people.;Le souverain a apporté un soulagement au peuple.;Der Herrscher hat dem Volk Erleichterung verschafft.;;El gobernante ha proporcionado alivio al pueblo.;;;;;;;;;x
+popular_festival;Popular Festival;Festival populaire;Beliebtes Festival;;Festival popular;;;;;;;;;x
+POPULAR_FESTIVAL_DESC;A grand festival has lifted the people's spirits.;Un grand festival a remonté le moral du peuple.;Ein großes Festival hat die Stimmung des Volkes gehoben.;;Un gran festival ha levantado el ánimo del pueblo.;;;;;;;;;x
+surveyed_province;Surveyed Province;Province inspectée;Vermessene Provinz;;Provincia examinada;;;;;;;;;x
+SURVEYED_PROVINCE_DESC;The province has been surveyed for resources.;La province a été inspectée pour ses ressources.;Die Provinz wurde auf Ressourcen vermessen.;;La provincia ha sido examinada en busca de recursos.;;;;;;;;;x
+resource_discovered;Resources Discovered;Ressources découvertes;Ressourcen entdeckt;;Recursos descubiertos;;;;;;;;;x
+RESOURCE_DISCOVERED_DESC;Valuable resources have been discovered in this province.;Des ressources précieuses ont été découvertes dans cette province.;Wertvolle Ressourcen wurden in dieser Provinz entdeckt.;;Se han descubierto recursos valiosos en esta provincia.;;;;;;;;;x
+fertile_land;Fertile Land;Terre fertile;Fruchtbares Land;;Tierra fértil;;;;;;;;;x
+FERTILE_LAND_DESC;The land here is particularly fertile.;La terre ici est particulièrement fertile.;Das Land hier ist besonders fruchtbar.;;La tierra aquí es particularmente fértil.;;;;;;;;;x
+local_mercenaries;Local Mercenaries;Mercenaires locaux;Lokale Söldner;;Mercenarios locales;;;;;;;;;x
+LOCAL_MERCENARIES_DESC;Local fighters have been hired as mercenaries.;Des combattants locaux ont été engagés comme mercenaires.;Lokale Kämpfer wurden als Söldner angeheuert.;;Se han contratado luchadores locales como mercenarios.;;;;;;;;;x
+local_militia;Local Militia;Milice locale;Lokale Miliz;;Milicia local;;;;;;;;;x
+LOCAL_MILITIA_DESC;Local militia forces are available.;Des forces de milice locales sont disponibles.;Lokale Milizkräfte sind verfügbar.;;Las fuerzas de milicia local están disponibles.;;;;;;;;;x
+high_tax;High Taxation;Fiscalité élevée;Hohe Besteuerung;;Alta fiscalidad;;;;;;;;;x
+HIGH_TAX_DESC;The province is suffering under high taxation.;La province souffre d'une fiscalité élevée.;Die Provinz leidet unter hoher Besteuerung.;;La provincia está sufriendo bajo una alta fiscalidad.;;;;;;;;;x
